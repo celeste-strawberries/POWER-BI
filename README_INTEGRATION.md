@@ -9,13 +9,18 @@ Ouvrir **`RoadSafety_Integration.pbip`** (un seul rapport, un seul modèle séma
 | BO2 · Dangerous regions | BO2 · Module (accueil), 1 Where, 2 Deprivation, 3 Risk score, 4 Urban vs rural, 5 Neighbourhoods, 6 Hotspots (DBSCAN) |
 | BO3 · Anticipate risk | 1 Overview, 2 Severity trends, 3 Trends & drivers, 4 Forecast, 5 Year-over-year |
 | BO4 · Drivers & vehicles | 1 Driver profile, 2 Vehicle profile, 3 Severity & hotspots, 4 Manoeuvre & impact, 5 High-risk combinations |
-| BO5 | page d'accueil (module non construit) |
+| BO5 · Police response | BO5 · Module (accueil), 1 Overview, 2 Where, 3 When & which |
 
 ## Étapes pour que tout fonctionne
-1. Le rapport lit uniquement `DW_RoadSafety` sur `dw-project-bg.database.windows.net`.
-2. Les noms des autorités locales sont intégrés au modèle (`Ref_LocalAuthority`) ; la base de staging n'est pas utilisée.
-3. Ouvrir le `.pbip` → **Actualiser** → authentification « Base de données ».
-4. Les scripts ML dans `sources/` visent par défaut un serveur local : adapter le serveur et l'authentification avant de les relancer sur Azure.
+1. **Base SQL** : `DW_RoadSafety` doit contenir les tables du DW (ETL) + `Forecast_Monthly` (BO3) + `ML_BO4_Rules` (BO4) + `ML_BO2_Hotspots` / `ML_BO2_Hotspot_Points` (BO2). Les noms des autorités locales viennent d'une liste intégrée au modèle ; aucune base de staging n'est requise.
+2. **Tables ML de BO1** (une seule fois) : double-cliquer `sources/BO1_ml/SETUP_ML_TABLES.bat`
+   (crée `ML_BO1_Network_Archetype`, `ML_BO1_Crash_Scenario`, `ML_BO1_Model_Summary` dans `DW_RoadSafety`).
+2b. **Hotspots DBSCAN de BO2** (une seule fois) : double-cliquer `sources/BO2_ml/run_dbscan.bat` (modifier `SERVER` si besoin). Le script crée `ML_BO2_Hotspots` et `ML_BO2_Hotspot_Points` dans `DW_RoadSafety`.
+3. **Serveur SQL** : un paramètre **`ServerName`** (défaut `localhost`) remplace l'ancien `SELIM` codé en dur dans toutes les tables.
+   Pour Azure, mettre `dw-project-bg.database.windows.net` dans Power BI Desktop → *Transformer les données → Modifier les paramètres*.
+4. **Authentification Azure SQL** : à l'actualisation, choisir **Base de données** et saisir l'identifiant `dw-project` ainsi que le mot de passe dans la boîte d'identification Power BI. Si Power BI réutilise d'anciens identifiants : *Fichier → Options et paramètres → Paramètres de la source de données*.
+   Le mot de passe ne doit pas être enregistré dans le dépôt ni dans les fichiers `.pbip`.
+5. Ouvrir le `.pbip` → **Actualiser**.
 
 ## Ce qui a été fait dans le modèle
 - Ajout de 5 tables : `Dim_Casualty`, `Dim_Position`, `ML_BO1_Network_Archetype`, `ML_BO1_Crash_Scenario`, `ML_BO1_Model_Summary` + 5 relations.
@@ -28,7 +33,7 @@ Ouvrir **`RoadSafety_Integration.pbip`** (un seul rapport, un seul modèle séma
 
 ## Ce qui a été ajouté pour BO2
 - 3 tables : `ML_BO2_Hotspots`, `ML_BO2_Hotspot_Points`, `Min Hotspot KSI` (paramètre du curseur) + 3 relations (`Hotspot_Points` → `Hotspots`, `Dim_Location`, `Dim_Time`).
-- 2 requêtes Power Query masquées `Ref_Codes` et `Ref_LocalAuthority` (base donnée par le paramètre `StagingDatabase`) fusionnées dans `Dim_Location` pour créer `local_authority_name`.
+- La requête Power Query `Ref_LocalAuthority` utilise une liste intégrée de 421 autorités locales (aucune connexion staging) et alimente `Dim_Location[local_authority_name]`.
 - Colonnes ajoutées (rien d'existant n'est modifié) : `Dim_Location[local_authority_name, urban_rural, Neighbourhood]` + hiérarchie `country Hierarchy`, `Dim_Casualty[Deprivation group]`
   (calculé sur les libellés décodés de BO1 : « Most deprived 10% », etc.).
 - 12 mesures BO2 dans `Fact_Collision` (dossier d'affichage **BO2**) + 6 mesures « Hotspot » dans `ML_BO2_Hotspot_Points`.
@@ -50,3 +55,15 @@ Les pages BO1 (1920×1080) ont été remises à l'échelle 1480×720 avec le mê
 - Page Hotspots : « Min Hotspot KSI » redevient un paramètre numérique (curseur à valeur unique, défaut 5).
 - Page Risk score : la matrice démarre au niveau pays (région > force de police > autorité locale, avec les boutons d'exploration).
 - Les cartes nécessitent l'option Power BI : Fichier > Options > Global > Sécurité > « Utiliser les visuels Carte et Carte choroplèthe ».
+
+## Ce qui a été ajouté pour BO5
+BO5 n'utilise que les tables déjà présentes (`Fact_Collision`, `Dim_Date`, `Dim_Time`, `Dim_Location`, `Dim_Severity`, `Dim_Conditions`, `Dim_Road`) : aucune nouvelle table SQL/ML ni requête SQL à créer dans `DW_RoadSafety`.
+- 4 tables, toutes préfixées `BO5` :
+  - `BO5 Measures` : les 35 mesures BO5 (dossiers d'affichage 1 Counts … 9 Map). `Collisions` existait déjà (BO3), la mesure BO5 s'appelle donc `BO5 Collisions`.
+  - `BO5 Police Force` : les 44 forces de police avec leur contour pour la carte (liste intégrée, sans base de données).
+  - `BO5 Weekday` (jours Lun → Dim) et `BO5 Trend Year` (années des courbes) : tables calculées DAX.
+- 2 relations : `Dim_Location[police_force]` → `BO5 Police Force[police_force_code]` et `Dim_Date[day_of_week]` → `BO5 Weekday[day_of_week]`. Aucune colonne ni mesure existante n'est modifiée.
+- 3 pages `BO5 · 1 Overview`, `BO5 · 2 Where`, `BO5 · 3 When & which` (1480×720, même bandeau, même barre latérale, même fond). Les segments BO5 sont synchronisés entre eux seulement (groupes `bo5_*`).
+- Page `BO5 · Module` : la note « Module planned » est remplacée par les 3 boutons de pages, et le texte STATUS décrit le module.
+- Taux de présence = collisions où un policier est venu ÷ collisions signalées sur place. Un `police_attended` vide (collision auto-déclarée) est exclu du taux. Avec un DW chargé par le `DW_Load.dtsx` d'origine, les auto-déclarées valent 0 (non présentes) : le taux est alors d'environ 69 % chaque année et le texte de synthèse le signale.
+- Source BO5 et script d'intégration (relançable) : dépôt `BO5_Police_Response`, `python tools/build_pbip.py` puis `python tools/integrate_bo5.py <dossier integration>`.

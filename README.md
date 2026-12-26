@@ -31,6 +31,16 @@ The scripts use `localhost` and Windows authentication by default. Pass
 `--server`, `--database`, `--auth`, `--user`, or `--password` where supported
 when connecting to another SQL Server instance.
 
+## Connect Power BI to Azure SQL
+
+The report reads the `DW_RoadSafety` database on `dw-project-bg.database.windows.net`.
+In Power BI Desktop, set the `ServerName` parameter to that server, then refresh.
+When prompted, choose **Database** authentication and enter username `dw-project`
+and the password in the credential dialog. If Power BI reuses old credentials,
+update them under **File → Options and settings → Data source settings**.
+
+Do not put the SQL password in this repository or in the `.pbip` files.
+
 ## Run ML scripts with uv
 
 ```powershell

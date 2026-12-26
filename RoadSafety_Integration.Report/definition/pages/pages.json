@@ -24,8 +24,11 @@
     "p4",
     "p5",
     "bo5_home",
+    "bo5_overview",
+    "bo5_where",
+    "bo5_when",
     "tt_profile",
     "tt_urbanrural"
   ],
-  "activePageName": "bo2_where"
+  "activePageName": "bo5_where"
 }

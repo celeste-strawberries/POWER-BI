@@ -143,5 +143,5 @@ table ML_BO2_Hotspot_Points
 				in
 				    dbo_ML_BO2_Hotspot_Points
 
-	annotation PBI_ResultType = Table
+	annotation PBI_ResultType = Exception
 

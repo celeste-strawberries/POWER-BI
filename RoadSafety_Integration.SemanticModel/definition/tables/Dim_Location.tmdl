@@ -82,7 +82,7 @@ table Dim_Location
 		lineageTag: 82321fa2-a2e1-5e84-9f86-e9f9768f6853
 		summarizeBy: none
 
-	/// BO2: local authority name decoded from the ONS district code (merged in Power Query from Ref_LocalAuthority; falls back to the ONS code when no name is found).
+	/// BO2: local authority name decoded from the embedded ONS district code list; falls back to the ONS code when no name is available.
 	column local_authority_name
 		dataType: string
 		lineageTag: 866d1444-9f94-53d2-bb54-ef3228219a28

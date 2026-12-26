@@ -1,3 +1,8 @@
+expression ServerName = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 64d18afe-1af9-5c6a-ae4b-6b64f02c2cef
+
+	annotation PBI_ResultType = Text
+
 /// BO2: ONS district code -> local authority name. Embedded list (421 codes, DfT STATS19 code list): no database needed. Merged into Dim_Location. Not loaded into the model.
 expression Ref_LocalAuthority =
 		let
