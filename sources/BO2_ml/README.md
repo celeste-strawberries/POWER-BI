@@ -5,11 +5,12 @@ fatal or serious (KSI) collisions concentrate, using **DBSCAN** on GPS coordinat
 
 ## Run
 ```bash
-pip install pandas numpy scikit-learn sqlalchemy pyodbc
-python bo2_dbscan.py                                # Windows auth, server = localhost
-python bo2_dbscan.py --server "YOUR_SERVER_NAME"    # the name shown in SSMS "Connect"
-python bo2_dbscan.py --driver "ODBC Driver 18 for SQL Server"
-python bo2_dbscan.py --eps-m 200 --min-samples 8    # other parameters
+cd /path/to/RoadSafety_clean
+uv sync
+uv run sources/BO2_ml/bo2_dbscan.py                                # Windows auth, server = localhost
+uv run sources/BO2_ml/bo2_dbscan.py --server "YOUR_SERVER_NAME"    # the name shown in SSMS "Connect"
+uv run sources/BO2_ml/bo2_dbscan.py --driver "ODBC Driver 18 for SQL Server"
+uv run sources/BO2_ml/bo2_dbscan.py --eps-m 200 --min-samples 8    # other parameters
 ```
 The script writes `dbo.ML_BO2_Hotspots` and `dbo.ML_BO2_Hotspot_Points` into
 `DW_RoadSafety` **and** two CSV files next to it. Then: Power BI Desktop → Refresh.

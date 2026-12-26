@@ -6,7 +6,7 @@ recent 12 months (MAPE, deck target < 10%), refits on all months, forecasts the 
 12 months and writes the result back to the warehouse as dbo.Forecast_Monthly,
 which Power BI reads (deck: "predictions written back to the warehouse").
 
-Usage:  python forecast_bo3.py [--server localhost] [--db DW_RoadSafety] [--horizon 12] [--no-write]
+Usage:  uv run sources/BO3/forecast_bo3.py [--server localhost] [--db DW_RoadSafety] [--horizon 12] [--no-write]
 Needs:  pandas numpy statsmodels pyodbc
 """
 import argparse

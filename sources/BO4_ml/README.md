@@ -5,14 +5,14 @@ Partie **ML** de BO4 (*Drivers and vehicles*) : trouver les combinaisons conduct
 ## Lancer
 ```bash
 uv sync                                        # crée .venv et installe les dépendances (pyproject.toml, à la racine)
-uv run ml/bo4_apriori.py                       # authentification Windows, serveur SELIM
-uv run ml/bo4_apriori.py --auth sql --user sa --password "***"
-uv run ml/bo4_apriori.py --driver "ODBC Driver 18 for SQL Server"
+uv run sources/BO4_ml/bo4_apriori.py           # authentification Windows, serveur SELIM
+uv run sources/BO4_ml/bo4_apriori.py --auth sql --user sa --password "***"
+uv run sources/BO4_ml/bo4_apriori.py --driver "ODBC Driver 18 for SQL Server"
 ```
 Le script écrit `dbo.ML_BO4_Rules` dans `DW_RoadSafety` **et** `BO4_rules.csv` à côté. Ensuite : Power BI Desktop → Actualiser.
 
 Sans accès à SQL Server : exécuter `export_sample.sql` dans SSMS, enregistrer en CSV, puis
-`uv run ml/bo4_apriori.py --csv-in export.csv --no-sql`.
+`uv run sources/BO4_ml/bo4_apriori.py --csv-in export.csv --no-sql`.
 
 `--demo` génère des données **fictives** pour tester l'installation ; ses règles n'ont aucune valeur analytique.
 

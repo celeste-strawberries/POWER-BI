@@ -36,14 +36,14 @@ Pourquoi DBSCAN ?
       que les vraies concentrations, ce qui est exactement un point noir.
 
 Utilisation
-    python bo2_dbscan.py                                   # Windows auth, serveur localhost
-    python bo2_dbscan.py --server "DESKTOP-1QJIB90"        # nom du serveur affiche dans SSMS
-    python bo2_dbscan.py --eps-m 200 --min-samples 8       # autres parametres
-    python bo2_dbscan.py --csv-in export.csv --no-sql      # sans SQL Server
-    python bo2_dbscan.py --demo --no-sql                   # donnees FICTIVES (test)
+    uv run sources/BO2_ml/bo2_dbscan.py                   # Windows auth, depuis la racine
+    uv run sources/BO2_ml/bo2_dbscan.py --server "DESKTOP-1QJIB90"
+    uv run sources/BO2_ml/bo2_dbscan.py --eps-m 200 --min-samples 8
+    uv run sources/BO2_ml/bo2_dbscan.py --csv-in export.csv --no-sql
+    uv run sources/BO2_ml/bo2_dbscan.py --demo --no-sql
 
 Dependances : pandas, numpy, scikit-learn, sqlalchemy, pyodbc
-    pip install pandas numpy scikit-learn sqlalchemy pyodbc
+    uv sync
 """
 
 from __future__ import annotations

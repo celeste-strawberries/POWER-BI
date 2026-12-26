@@ -1,0 +1,50 @@
+﻿# Road Safety - Power BI integration
+
+This workspace contains the integrated Power BI project and the Python scripts used
+to prepare and load the ML tables.
+
+## Requirements
+
+- Windows
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- ODBC Driver 17 or 18 for SQL Server
+- SQL Server database `DW_RoadSafety`
+- Power BI Desktop
+
+## Setup
+
+From the repository root:
+
+```powershell
+uv sync
+uv python pin 3.14
+```
+
+`uv sync` creates the project `.venv` and installs the dependencies declared in
+`pyproject.toml`. The lock file `uv.lock` makes repeated installs reproducible.
+
+## Open the Power BI project
+
+Open `RoadSafety_Integration.pbip` in Power BI Desktop, then refresh the report.
+
+The scripts use `localhost` and Windows authentication by default. Pass
+`--server`, `--database`, `--auth`, `--user`, or `--password` where supported
+when connecting to another SQL Server instance.
+
+## Run ML scripts with uv
+
+```powershell
+uv run sources/BO1_ml/scripts/run_bo1_unsupervised_pipeline.py
+uv run sources/BO2_ml/bo2_dbscan.py
+uv run sources/BO3/forecast_bo3.py
+uv run sources/BO4_ml/bo4_apriori.py
+```
+
+Synthetic/demo modes are available for BO2 and BO4:
+
+```powershell
+uv run sources/BO2_ml/bo2_dbscan.py --demo --no-sql
+uv run sources/BO4_ml/bo4_apriori.py --demo --no-sql
+```
+
+See [README_INTEGRATION.md](README_INTEGRATION.md) for the report and module details.
