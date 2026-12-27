@@ -171,6 +171,95 @@ table API_Model_Insights_Metadata
 		displayFolder: Model Insights
 		lineageTag: acc1997b-fd0b-4f28-94c3-51a1fd7444bc
 
+	measure 'Model Alarm Flag' =
+			VAR SourceRows =
+				SELECTEDVALUE('API_Model_Insights_Metadata'[source_rows])
+			VAR ScoredRows =
+				SELECTEDVALUE('API_Model_Insights_Metadata'[scored_rows])
+			VAR UnscoredRows =
+				COALESCE(SELECTEDVALUE('API_Model_Insights_Metadata'[unscored_rows]), SourceRows)
+			VAR UpdatedAt =
+				SELECTEDVALUE('API_Model_Insights_Metadata'[cache_updated_at])
+			VAR UpdatedDate =
+				IFERROR(
+					DATE(
+						VALUE(LEFT(UpdatedAt, 4)),
+						VALUE(MID(UpdatedAt, 6, 2)),
+						VALUE(MID(UpdatedAt, 9, 2))
+					),
+					BLANK()
+				)
+			VAR SummaryAgeDays =
+				IF(
+					ISBLANK(UpdatedDate),
+					99999,
+					DATEDIFF(UpdatedDate, TODAY(), DAY)
+				)
+			RETURN
+				IF(
+					NOT HASONEVALUE('API_Model_Insights_Metadata'[business_object])
+						|| ISBLANK(SourceRows)
+						|| SourceRows <= 0
+						|| ISBLANK(ScoredRows)
+						|| ScoredRows <= 0
+						|| DIVIDE(UnscoredRows, SourceRows, 1) > 0.05
+						|| ISBLANK(UpdatedDate)
+						|| SummaryAgeDays > 14,
+					1,
+					0
+				)
+		displayFolder: Model Alerts
+		lineageTag: 5e7139f7-ff04-47d7-b77c-479470699907
+
+	measure 'BO1 Alarm Flag' =
+			CALCULATE(
+				[Model Alarm Flag],
+				REMOVEFILTERS('API_Model_Insights_Metadata'),
+				'API_Model_Insights_Metadata'[business_object] = 1
+			)
+		displayFolder: Model Alerts
+		lineageTag: 97ec18a0-0afb-4d70-89db-a4ff4ec2d901
+
+	measure 'BO2 Alarm Flag' =
+			CALCULATE(
+				[Model Alarm Flag],
+				REMOVEFILTERS('API_Model_Insights_Metadata'),
+				'API_Model_Insights_Metadata'[business_object] = 2
+			)
+		displayFolder: Model Alerts
+		lineageTag: 56634305-0ec4-43aa-9454-48ad39ec3a64
+
+	measure 'BO3 Alarm Flag' =
+			CALCULATE(
+				[Model Alarm Flag],
+				REMOVEFILTERS('API_Model_Insights_Metadata'),
+				'API_Model_Insights_Metadata'[business_object] = 3
+			)
+		displayFolder: Model Alerts
+		lineageTag: 8b2768ac-e0dc-441b-a12e-3c157de3c8bf
+
+	measure 'BO4 Alarm Flag' =
+			CALCULATE(
+				[Model Alarm Flag],
+				REMOVEFILTERS('API_Model_Insights_Metadata'),
+				'API_Model_Insights_Metadata'[business_object] = 4
+			)
+		displayFolder: Model Alerts
+		lineageTag: 66064911-7b46-4956-af8b-68493e46c14c
+
+	measure 'BO5 Alarm Flag' =
+			CALCULATE(
+				[Model Alarm Flag],
+				REMOVEFILTERS('API_Model_Insights_Metadata'),
+				'API_Model_Insights_Metadata'[business_object] = 5
+			)
+		displayFolder: Model Alerts
+		lineageTag: 7dc71d44-f38f-41d5-99e9-478c582acf6c
+
+	measure 'Model Alarm Rules' = "1 = alarm: no source/scored rows, more than 5% unscored, or summary older than 14 days. API refresh failures require Power BI refresh-failure notifications."
+		displayFolder: Model Alerts
+		lineageTag: c0d2c0bf-7bf1-4be8-be2d-366334d1e7ac
+
 	column business_object
 		dataType: int64
 		formatString: 0
@@ -274,3 +363,4 @@ table API_Model_Insights_Metadata
 				    Metadata
 
 	annotation PBI_ResultType = Table
+

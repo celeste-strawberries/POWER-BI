@@ -47,3 +47,7 @@ The selected model artifacts are generated under the Git-ignored `blackberry-ser
 The table definitions are under [`RoadSafety_Integration.SemanticModel/definition/tables`](./RoadSafety_Integration.SemanticModel/definition/tables). The report page inventory is not a claim that every page contains a trained model; most pages are descriptive BI analysis.
 
 The Django service, Azure SQL connection settings, model artifact exporter, and local/production setup are documented in [`blackberry-server`](../blackberry-server/README.md). Power BI imports API results at semantic-model refresh; slicers filter those imported rows and do not invoke the API per interaction. The local API URL works only from Desktop on the same machine; Power BI Service still needs a deployed HTTPS endpoint and configured credentials/network access.
+
+## Power BI Service alarms
+
+The **Model alarms** page has one numeric card per BO. A value of `1` means the summary has no source/scored rows, more than 5% of source rows are unscored, or the summary cache is older than 14 days; `0` means those checks pass. These are operational/data-freshness checks, not model-quality thresholds. After publishing, pin each card to a Power BI Service dashboard and create an alert for values above `0`. Enable semantic-model refresh-failure notifications separately to receive email if an API refresh fails.

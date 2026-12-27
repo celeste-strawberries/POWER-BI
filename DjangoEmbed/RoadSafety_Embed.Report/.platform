@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "RoadSafety_Embed"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "13be93aa-9b38-4f8f-a357-fe8825a8f650"
+  }
+}
