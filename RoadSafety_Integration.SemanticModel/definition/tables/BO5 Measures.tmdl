@@ -10,14 +10,9 @@ table 'BO5 Measures'
 
 	/// Correct classifications in the imported 2024 holdout; this is evaluation, not a live forecast.
 	measure 'ML Holdout Accuracy' =
-			AVERAGEX (
-				'ML_BO5_XGBoost_Holdout',
-				IF (
-					'ML_BO5_XGBoost_Holdout'[actual_not_attended]
-						= 'ML_BO5_XGBoost_Holdout'[predicted_not_attended],
-					1,
-					0
-				)
+			DIVIDE (
+				SUM ( 'ML_BO5_XGBoost_Holdout'[correct_count] ),
+				SUM ( 'ML_BO5_XGBoost_Holdout'[holdout_count] )
 			)
 		formatString: 0.0%
 		displayFolder: 6 ML model

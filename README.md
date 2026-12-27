@@ -29,9 +29,13 @@ Open `RoadSafety_Integration.pbip` in Power BI Desktop. After a successful refre
 save the project; Power BI Desktop keeps the imported model data in the local,
 Git-ignored `RoadSafety_Integration.SemanticModel/.pbi/cache.abf` cache. Reopening
 the saved project should reuse that data. Only choose **Refresh** when you want to
-pull and rescore newer DW rows; that explicitly re-runs the paged API queries and
-can take a long time. The local cache is not included in Git and must be rebuilt
-on another machine.
+import newer model outputs; model pages now import compact summaries from the
+Blackberry service instead of every row-level prediction. Before refreshing these
+tables, update their server-side summaries from the service's `/test/` model pages
+or `manage.py refresh_model_summaries`. The initial full scoring still reads the
+DW and can take time, but Power BI no longer downloads hundreds of megabytes of
+individual collision results. The local Power BI cache is not included in Git and
+must be rebuilt on another machine.
 
 The scripts use `localhost` and Windows authentication by default. Pass
 `--server`, `--database`, `--auth`, `--user`, or `--password` where supported

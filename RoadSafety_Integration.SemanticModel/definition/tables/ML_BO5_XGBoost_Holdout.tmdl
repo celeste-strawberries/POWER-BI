@@ -1,7 +1,7 @@
 table ML_BO5_XGBoost_Holdout
 	lineageTag: bf7b755c-db83-4c98-8acd-e141502d5179
 
-	measure 'Scored Holdout Collisions' = COUNTROWS('ML_BO5_XGBoost_Holdout')
+	measure 'Scored Holdout Collisions' = SUM('ML_BO5_XGBoost_Holdout'[holdout_count])
 		formatString: #,0
 		displayFolder: BO5 Model Candidate
 		lineageTag: 9678e09a-50a2-4d8c-9723-32f4f175a250
@@ -18,12 +18,7 @@ table ML_BO5_XGBoost_Holdout
 
 	measure 'Model Accuracy' =
 			DIVIDE(
-				COUNTROWS(
-					FILTER(
-						'ML_BO5_XGBoost_Holdout',
-						'ML_BO5_XGBoost_Holdout'[actual_not_attended] = 'ML_BO5_XGBoost_Holdout'[predicted_not_attended]
-					)
-				),
+				SUM('ML_BO5_XGBoost_Holdout'[correct_count]),
 				[Scored Holdout Collisions]
 			)
 			formatString: 0.0%
@@ -33,11 +28,7 @@ table ML_BO5_XGBoost_Holdout
 
 	measure 'Precision Not Attended' =
 			DIVIDE(
-				CALCULATE(
-					COUNTROWS('ML_BO5_XGBoost_Holdout'),
-					'ML_BO5_XGBoost_Holdout'[actual_not_attended] = 1,
-					'ML_BO5_XGBoost_Holdout'[predicted_not_attended] = 1
-				),
+				SUM('ML_BO5_XGBoost_Holdout'[true_positive_count]),
 				[Predicted Not Attended Rows]
 			)
 			formatString: 0.0%
@@ -47,11 +38,7 @@ table ML_BO5_XGBoost_Holdout
 
 	measure 'Recall Not Attended' =
 			DIVIDE(
-				CALCULATE(
-					COUNTROWS('ML_BO5_XGBoost_Holdout'),
-					'ML_BO5_XGBoost_Holdout'[actual_not_attended] = 1,
-					'ML_BO5_XGBoost_Holdout'[predicted_not_attended] = 1
-				),
+				SUM('ML_BO5_XGBoost_Holdout'[true_positive_count]),
 				[Actual Not Attended Rows]
 			)
 			formatString: 0.0%
@@ -71,7 +58,6 @@ table ML_BO5_XGBoost_Holdout
 	column collision_index
 		dataType: string
 		isHidden
-		isKey
 		lineageTag: 3aaf7195-d7e4-4868-9448-184ea43e2b27
 		summarizeBy: none
 		sourceColumn: collision_index
@@ -110,57 +96,57 @@ table ML_BO5_XGBoost_Holdout
 		summarizeBy: none
 		sourceColumn: probability_not_attended
 
+	column holdout_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7e01f1ca-79b6-4bbf-9ce1-fbb65086e012
+		summarizeBy: sum
+		sourceColumn: holdout_count
+
+	column correct_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: bdce391e-c3cc-45a4-ab02-d98fa54b6b02
+		summarizeBy: sum
+		sourceColumn: correct_count
+
+	column true_positive_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: a4753a09-b6a9-435e-ab8a-6d62c28f3251
+		summarizeBy: sum
+		sourceColumn: true_positive_count
+
 	partition ML_BO5_XGBoost_Holdout = m
 		mode: import
 		source =
 				let
-				    PageSize = 25000,
-				    GetPage = (Page as number) as record =>
+				    Response =
 				        Json.Document(
 				            Web.Contents(
 				                BlackberryApiBaseUrl,
 				                [
-				                    RelativePath = "api/v1/bo5/attendance-performance/",
-				                    Query = [
-				                        page = Text.From(Page),
-				                        page_size = Text.From(PageSize)
-				                    ],
+				                    RelativePath = "api/v1/bo5/attendance-performance/summary/",
 				                    Headers = [Accept = "application/json"],
 				                    Timeout = #duration(0, 0, 5, 0)
 				                ]
 				            )
 				        ),
-				    PageRows = List.Generate(
-				        () => [Current = GetPage(1)],
-				        each [Current] <> null,
-				        each if [Current][next_page] = null then [Current = null] else [Current = GetPage([Current][next_page])],
-				        each [Current][results]
-				    ),
-				    Rows = List.Combine(PageRows),
-				    Selected = List.Transform(
-				        Rows,
-				        each Record.SelectFields(
-				            _,
-				            {
-				                "collision_index",
-				                "collision_year",
-				                "police_force",
-				                "actual_not_attended",
-				                "predicted_not_attended",
-				                "probability_not_attended"
-				            }
-				        )
-				    ),
+				    Rows = Response[results],
 				    Holdout = Table.FromRecords(
-				        Selected,
+				        Rows,
 				        type table [
 				            collision_index = text,
 				            collision_year = Int64.Type,
 				            police_force = text,
 				            actual_not_attended = Int64.Type,
 				            predicted_not_attended = Int64.Type,
-				            probability_not_attended = number
-				        ]
+				            probability_not_attended = number,
+				            holdout_count = Int64.Type,
+				            correct_count = Int64.Type,
+				            true_positive_count = Int64.Type
+				        ],
+				        MissingField.UseNull
 				    )
 				in
 				    Holdout

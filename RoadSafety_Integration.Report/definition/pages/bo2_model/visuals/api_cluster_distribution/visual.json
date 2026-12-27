@@ -23,10 +23,10 @@
                       "Entity": "ML_BO2_DBSCAN_Scored"
                     }
                   },
-                  "Property": "cluster_id"
+                  "Property": "cluster_label"
                 }
               },
-              "queryRef": "ML_BO2_DBSCAN_Scored.cluster_id",
+              "queryRef": "ML_BO2_DBSCAN_Scored.cluster_label",
               "nativeQueryRef": "DBSCAN cluster",
               "active": true,
               "displayName": "DBSCAN cluster"
@@ -54,19 +54,6 @@
       }
     },
     "visualContainerObjects": {
-      "categoryAxis": [
-        {
-          "properties": {
-            "axisType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Categorical'"
-                }
-              }
-            }
-          }
-        }
-      ],
       "title": [
         {
           "properties": {

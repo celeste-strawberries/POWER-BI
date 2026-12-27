@@ -97,7 +97,7 @@ table ML_BO3_ExtraTrees_Holdout
 				            Web.Contents(
 				                BlackberryApiBaseUrl,
 				                [
-				                    RelativePath = "api/v1/bo3/forecast-performance/",
+				                    RelativePath = "api/v1/bo3/forecast-performance/summary/",
 				                    Headers = [Accept = "application/json"],
 				                    Timeout = #duration(0, 0, 5, 0)
 				                ]

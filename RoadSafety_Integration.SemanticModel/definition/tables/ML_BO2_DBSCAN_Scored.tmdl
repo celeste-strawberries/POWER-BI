@@ -1,7 +1,7 @@
 table ML_BO2_DBSCAN_Scored
 	lineageTag: 124b9cfa-ee0e-4a47-8042-8a5033e79423
 
-	measure 'Scored KSI Collisions' = COUNTROWS('ML_BO2_DBSCAN_Scored')
+	measure 'Scored KSI Collisions' = SUM('ML_BO2_DBSCAN_Scored'[collision_count])
 		formatString: #,0
 		displayFolder: BO2 Models
 		lineageTag: 03975213-ef46-4d54-8d5f-122a08e8c4b6
@@ -31,7 +31,6 @@ table ML_BO2_DBSCAN_Scored
 	column collision_index
 		dataType: string
 		isHidden
-		isKey
 		lineageTag: cf018d71-9f88-477b-959a-10ee13939d15
 		summarizeBy: none
 		sourceColumn: collision_index
@@ -56,6 +55,19 @@ table ML_BO2_DBSCAN_Scored
 		summarizeBy: none
 		sourceColumn: cluster_id
 
+	column cluster_label
+		dataType: string
+		lineageTag: d3c0ddbb-617d-4d76-a87d-d6ae95557d72
+		summarizeBy: none
+		sourceColumn: cluster_label
+
+	column collision_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2b83d9f2-68ab-45b8-8ef4-3d80247e2742
+		summarizeBy: sum
+		sourceColumn: collision_count
+
 	column nearest_core_distance_km
 		dataType: double
 		formatString: 0.000
@@ -67,16 +79,13 @@ table ML_BO2_DBSCAN_Scored
 		mode: import
 		source =
 				let
-				    PageSize = 25000,
-				    GetPage = (Page as number) as record =>
+				    Response =
 				        Json.Document(
 				            Web.Contents(
 				                BlackberryApiBaseUrl,
 				                [
-				                    RelativePath = "api/v1/bo2/hotspots/",
+				                    RelativePath = "api/v1/bo2/hotspots/summary/",
 				                    Query = [
-				                        page = Text.From(Page),
-				                        page_size = Text.From(PageSize),
 				                        from_year = "2020",
 				                        to_year = Text.From(Date.Year(Date.From(DateTime.LocalNow())))
 				                    ],
@@ -85,13 +94,7 @@ table ML_BO2_DBSCAN_Scored
 				                ]
 				            )
 				        ),
-				    PageRows = List.Generate(
-				        () => [Current = GetPage(1)],
-				        each [Current] <> null,
-				        each if [Current][next_page] = null then [Current = null] else [Current = GetPage([Current][next_page])],
-				        each [Current][results]
-				    ),
-				    Rows = List.Combine(PageRows),
+				    Rows = Response[results],
 				    Scored = Table.FromRecords(
 				        Rows,
 				        type table [
@@ -99,8 +102,11 @@ table ML_BO2_DBSCAN_Scored
 				            collision_year = Int64.Type,
 				            severity_code = text,
 				            cluster_id = Int64.Type,
-				            nearest_core_distance_km = number
-				        ]
+				            nearest_core_distance_km = number,
+				            cluster_label = text,
+				            collision_count = Int64.Type
+				        ],
+				        MissingField.UseNull
 				    )
 				in
 				    Scored
