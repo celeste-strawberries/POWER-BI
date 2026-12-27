@@ -1,0 +1,146 @@
+table API_Model_Insights_Metadata
+	lineageTag: ccad1722-615a-4f2a-962a-60a6b22b0b35
+
+	measure 'BO1 Model Description' =
+			CALCULATE(
+				SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
+				'API_Model_Insights_Metadata'[business_object] = 1
+			)
+		displayFolder: Model Insights
+		lineageTag: 351ea0ca-4fac-4369-b21a-a13cbbc44e0e
+
+	measure 'BO2 Model Description' =
+			CALCULATE(
+				SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
+				'API_Model_Insights_Metadata'[business_object] = 2
+			)
+		displayFolder: Model Insights
+		lineageTag: 2c20a19c-ebeb-45e3-a67e-6d676f092acc
+
+	measure 'BO3 Model Description' =
+			CALCULATE(
+				SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
+				'API_Model_Insights_Metadata'[business_object] = 3
+			)
+		displayFolder: Model Insights
+		lineageTag: dbfd0c0d-ef91-4c97-870c-a3013b8c212d
+
+	measure 'BO4 Model Description' =
+			CALCULATE(
+				SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
+				'API_Model_Insights_Metadata'[business_object] = 4
+			)
+		displayFolder: Model Insights
+		lineageTag: 6fabd022-bdb9-4345-bc86-d5ee8e74b825
+
+	measure 'BO5 Model Description' =
+			CALCULATE(
+				SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
+				'API_Model_Insights_Metadata'[business_object] = 5
+			)
+		displayFolder: Model Insights
+		lineageTag: 432442ae-c80a-487a-8392-885b0edebbcd
+
+	column business_object
+		dataType: int64
+		formatString: 0
+		lineageTag: 31139585-dca3-4389-9eee-7ca0211205cf
+		summarizeBy: none
+		sourceColumn: business_object
+
+	column algorithm
+		dataType: string
+		lineageTag: ce614907-c5ce-466a-8472-a615af382efa
+		summarizeBy: none
+		sourceColumn: algorithm
+
+	column page_title
+		dataType: string
+		lineageTag: 372c27c0-cb11-4f08-ae7e-44279f896ddd
+		summarizeBy: none
+		sourceColumn: page_title
+
+	column description
+		dataType: string
+		lineageTag: bc8507fc-d187-4284-9b4e-28248b4065b8
+		summarizeBy: none
+		sourceColumn: description
+
+	column notebook_score_text
+		dataType: string
+		lineageTag: 4c6e162b-0e3e-403e-a590-d0ed26cd7319
+		summarizeBy: none
+		sourceColumn: notebook_score_text
+
+	column training_details
+		dataType: string
+		lineageTag: 78c09e91-1c6c-4aac-8d35-7e914cf7e08f
+		summarizeBy: none
+		sourceColumn: training_details
+
+	column source_rows
+		dataType: int64
+		formatString: #,0
+		lineageTag: f9467b88-cecf-4642-a86a-4518a1b1d1d2
+		summarizeBy: none
+		sourceColumn: source_rows
+
+	column scored_rows
+		dataType: int64
+		formatString: #,0
+		lineageTag: 175d7249-6348-454f-897b-78aaafe12a40
+		summarizeBy: none
+		sourceColumn: scored_rows
+
+	column unscored_rows
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2e0af8c2-6f1d-4fac-843e-bf5ab167ad93
+		summarizeBy: none
+		sourceColumn: unscored_rows
+
+	column cache_updated_at
+		dataType: string
+		lineageTag: 55742a64-a67b-4a4b-b063-fc78f740cbd1
+		summarizeBy: none
+		sourceColumn: cache_updated_at
+
+	partition API_Model_Insights_Metadata = m
+		mode: import
+		source =
+				let
+				    Response =
+				        Json.Document(
+				            Web.Contents(
+				                BlackberryApiBaseUrl,
+				                [
+				                    RelativePath = "api/v1/model-insights/metadata/",
+				                    Query = [
+				                        from_year = "2020",
+				                        to_year = Text.From(Date.Year(Date.From(DateTime.LocalNow())))
+				                    ],
+				                    Headers = [Accept = "application/json"],
+				                    Timeout = #duration(0, 0, 5, 0)
+				                ]
+				            )
+				        ),
+				    Metadata = Table.FromRecords(
+				        Response[results],
+				        type table [
+				            business_object = nullable Int64.Type,
+				            algorithm = nullable text,
+				            page_title = nullable text,
+				            description = nullable text,
+				            notebook_score_text = nullable text,
+				            training_details = nullable text,
+				            source_rows = nullable Int64.Type,
+				            scored_rows = nullable Int64.Type,
+				            unscored_rows = nullable Int64.Type,
+				            cache_updated_at = nullable text
+				        ],
+				        MissingField.UseNull
+				    )
+				in
+				    Metadata
+
+	annotation PBI_ResultType = Table
