@@ -68,7 +68,7 @@ table Dim_Time
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("dw-project-bg.database.windows.net", "DW_RoadSafety"),
+				    Source = Sql.Database("localhost", "DW_RoadSafety"),
 				    dbo_Dim_Time = Source{[Schema="dbo",Item="Dim_Time"]}[Data]
 				in
 				    dbo_Dim_Time

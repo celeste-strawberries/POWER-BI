@@ -1,0 +1,109 @@
+table ML_BO2_DBSCAN_Scored
+	lineageTag: 124b9cfa-ee0e-4a47-8042-8a5033e79423
+
+	measure 'Scored KSI Collisions' = COUNTROWS('ML_BO2_DBSCAN_Scored')
+		formatString: #,0
+		displayFolder: BO2 Models
+		lineageTag: 03975213-ef46-4d54-8d5f-122a08e8c4b6
+
+	measure 'DBSCAN Cluster Count' =
+			COUNTROWS(
+				FILTER(
+					VALUES('ML_BO2_DBSCAN_Scored'[cluster_id]),
+					'ML_BO2_DBSCAN_Scored'[cluster_id] >= 0
+				)
+			) + 0
+			formatString: #,0
+			displayFolder: BO2 Models
+			lineageTag: 8ffbb7cf-b41e-4a2b-adeb-9759b0b0f5b1
+		lineageTag: ffd3d29f-5658-4e97-9ca3-f6da0f5cf94b
+
+	measure 'DBSCAN Noise Share' =
+			DIVIDE(
+				CALCULATE([Scored KSI Collisions], 'ML_BO2_DBSCAN_Scored'[cluster_id] = -1),
+				[Scored KSI Collisions]
+			)
+			formatString: 0.0%
+			displayFolder: BO2 Models
+			lineageTag: 4dd32243-64c0-41fa-ac6d-9e4fb2a4f588
+		lineageTag: 333bb7b8-6ab0-4bd2-b7ec-7c6570d123ac
+
+	column collision_index
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: cf018d71-9f88-477b-959a-10ee13939d15
+		summarizeBy: none
+		sourceColumn: collision_index
+
+	column collision_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6114a26e-0c6c-4105-993c-a92668bbd30b
+		summarizeBy: none
+		sourceColumn: collision_year
+
+	column severity_code
+		dataType: string
+		lineageTag: be2fbf46-12f0-4dd2-941b-7b5c644986e9
+		summarizeBy: none
+		sourceColumn: severity_code
+
+	column cluster_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fcbbf124-9ebb-4f69-83ec-e3adca09437d
+		summarizeBy: none
+		sourceColumn: cluster_id
+
+	column nearest_core_distance_km
+		dataType: double
+		formatString: 0.000
+		lineageTag: a3c1ff69-f1ad-403d-89e1-4fd8b5aaf36a
+		summarizeBy: none
+		sourceColumn: nearest_core_distance_km
+
+	partition ML_BO2_DBSCAN_Scored = m
+		mode: import
+		source =
+				let
+				    PageSize = 25000,
+				    GetPage = (Page as number) as record =>
+				        Json.Document(
+				            Web.Contents(
+				                BlackberryApiBaseUrl,
+				                [
+				                    RelativePath = "api/v1/bo2/hotspots/",
+				                    Query = [
+				                        page = Text.From(Page),
+				                        page_size = Text.From(PageSize),
+				                        from_year = "2020",
+				                        to_year = Text.From(Date.Year(Date.From(DateTime.LocalNow())))
+				                    ],
+				                    Headers = [Accept = "application/json"],
+				                    Timeout = #duration(0, 0, 5, 0)
+				                ]
+				            )
+				        ),
+				    PageRows = List.Generate(
+				        () => [Current = GetPage(1)],
+				        each [Current] <> null,
+				        each if [Current][next_page] = null then [Current = null] else [Current = GetPage([Current][next_page])],
+				        each [Current][results]
+				    ),
+				    Rows = List.Combine(PageRows),
+				    Scored = Table.FromRecords(
+				        Rows,
+				        type table [
+				            collision_index = text,
+				            collision_year = Int64.Type,
+				            severity_code = text,
+				            cluster_id = Int64.Type,
+				            nearest_core_distance_km = number
+				        ]
+				    )
+				in
+				    Scored
+
+	annotation PBI_ResultType = Table
+

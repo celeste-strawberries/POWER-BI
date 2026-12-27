@@ -1,0 +1,108 @@
+table ML_BO4_Ward_Clusters
+	lineageTag: b47fcaa7-5089-4e9e-9d7c-11b8ebfef9bd
+
+	measure 'Scored Vehicles' = COUNTROWS('ML_BO4_Ward_Clusters')
+		formatString: #,0
+		displayFolder: BO4 Model Candidate
+		lineageTag: 93d48f04-48fa-4635-8b62-4da46f690dda
+
+	measure 'Ward Cluster Count' =
+			COUNTROWS(VALUES('ML_BO4_Ward_Clusters'[cluster_id])) + 0
+			formatString: #,0
+			displayFolder: BO4 Model Candidate
+			lineageTag: 7f23fdc5-d41b-4adb-a3a3-678479ccd0eb
+		lineageTag: 5c8b8625-0925-40e5-af4a-f9f9bb36718f
+
+	measure 'Training Silhouette' = MAX('ML_BO4_Ward_Clusters'[training_silhouette_sample])
+		formatString: 0.000
+		displayFolder: BO4 Model Candidate
+		lineageTag: 6784bf97-63f6-4317-b959-75b539763e9c
+
+	column collision_index
+		dataType: string
+		isHidden
+		lineageTag: bab1acf4-bab4-42db-9514-abd82722bb7a
+		summarizeBy: none
+		sourceColumn: collision_index
+
+	column vehicle_reference
+		dataType: string
+		isHidden
+		lineageTag: 6b709c81-8b8f-453d-9191-397e7e51f7d0
+		summarizeBy: none
+		sourceColumn: vehicle_reference
+
+	column collision_year
+		dataType: int64
+		formatString: 0
+		lineageTag: b19fa3cf-60e2-4c7a-8520-432802e11a84
+		summarizeBy: none
+		sourceColumn: collision_year
+
+	column cluster_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ef6899f-3e2d-47f3-97ce-34b0c5fe512d
+		summarizeBy: none
+		sourceColumn: cluster_id
+
+	column training_silhouette_sample
+		dataType: double
+		formatString: 0.000
+		lineageTag: 6382cc47-882d-490c-8690-750bddd0126d
+		summarizeBy: none
+		sourceColumn: training_silhouette_sample
+
+	partition ML_BO4_Ward_Clusters = m
+		mode: import
+		source =
+				let
+				    PageSize = 25000,
+				    GetPage = (Page as number) as record =>
+				        Json.Document(
+				            Web.Contents(
+				                BlackberryApiBaseUrl,
+				                [
+				                    RelativePath = "api/v1/bo4/clusters/",
+				                    Query = [
+				                        page = Text.From(Page),
+				                        page_size = Text.From(PageSize),
+				                        from_year = "2020",
+				                        to_year = Text.From(Date.Year(Date.From(DateTime.LocalNow())))
+				                    ],
+				                    Headers = [Accept = "application/json"],
+				                    Timeout = #duration(0, 0, 5, 0)
+				                ]
+				            )
+				        ),
+				    PageRows = List.Generate(
+				        () => [Current = GetPage(1)],
+				        each [Current] <> null,
+				        each if [Current][next_page] = null then [Current = null] else [Current = GetPage([Current][next_page])],
+				        each
+				            let
+				                Response = [Current]
+				            in
+				                List.Transform(
+				                    Response[results],
+				                    (Row) => Row & [
+				                        training_silhouette_sample = Response[performance][training_silhouette_sample]
+				                    ]
+				                )
+				    ),
+				    Rows = List.Combine(PageRows),
+				    Clusters = Table.FromRecords(
+				        Rows,
+				        type table [
+				            collision_index = text,
+				            vehicle_reference = text,
+				            collision_year = Int64.Type,
+				            cluster_id = Int64.Type,
+				            training_silhouette_sample = number
+				        ]
+				    )
+				in
+				    Clusters
+
+	annotation PBI_ResultType = Table
+

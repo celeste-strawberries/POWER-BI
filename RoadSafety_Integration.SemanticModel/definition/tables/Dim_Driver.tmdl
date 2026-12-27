@@ -83,7 +83,7 @@ table Dim_Driver
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("dw-project-bg.database.windows.net", "DW_RoadSafety"),
+				    Source = Sql.Database("localhost", "DW_RoadSafety"),
 				    dbo_Dim_Driver = Source{[Schema="dbo",Item="Dim_Driver"]}[Data]
 				in
 				    dbo_Dim_Driver

@@ -177,7 +177,7 @@ table Forecast_Monthly
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("dw-project-bg.database.windows.net", "DW_RoadSafety"),
+				    Source = Sql.Database("localhost", "DW_RoadSafety"),
 				    dbo_Forecast_Monthly = Source{[Schema="dbo",Item="Forecast_Monthly"]}[Data]
 				in
 				    dbo_Forecast_Monthly

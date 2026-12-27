@@ -168,3 +168,19 @@ relationship 5bd0b219-332a-7830-7010-5d385d461eb8
 	fromColumn: Dim_Date.day_of_week
 	toColumn: 'BO5 Weekday'.day_of_week
 
+relationship 8df159f6-92c2-426b-b54e-655ad3ed27fa
+	fromColumn: ML_BO1_KModes_Scored.time_key
+	toColumn: Dim_Time.time_key
+
+relationship 07425f92-77d5-49ec-9004-1f09f56e0506
+	fromColumn: ML_BO1_KModes_Scored.location_key
+	toColumn: Dim_Location.location_key
+
+relationship 8135a75b-20d3-4346-9fd8-339be25e3ae8
+	fromColumn: ML_BO1_KModes_Scored.conditions_key
+	toColumn: Dim_Conditions.conditions_key
+
+relationship 3de6e3bf-de7f-4ba3-b838-8cbe20b02b9f
+	fromColumn: ML_BO1_KModes_Scored.severity_key
+	toColumn: Dim_Severity.severity_key
+

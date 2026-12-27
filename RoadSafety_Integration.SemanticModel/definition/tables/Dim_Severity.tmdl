@@ -44,7 +44,7 @@ table Dim_Severity
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("dw-project-bg.database.windows.net", "DW_RoadSafety"),
+				    Source = Sql.Database("localhost", "DW_RoadSafety"),
 				    dbo_Dim_Severity = Source{[Schema="dbo",Item="Dim_Severity"]}[Data]
 				in
 				    dbo_Dim_Severity

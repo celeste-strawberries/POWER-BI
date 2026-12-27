@@ -1,0 +1,134 @@
+table ML_BO3_ExtraTrees_Holdout
+	lineageTag: f5bed45b-9726-4d52-b5eb-9d75a540e53a
+
+	measure 'Actual Adjusted KSI' = SUM('ML_BO3_ExtraTrees_Holdout'[actual_adjusted_ksi])
+		formatString: #,0.0
+		displayFolder: BO3 Model Candidate
+		lineageTag: 11ed8c22-0d24-405f-83dc-5772ecd7176b
+
+	measure 'Extra Trees Prediction' = SUM('ML_BO3_ExtraTrees_Holdout'[predicted_adjusted_ksi])
+		formatString: #,0.0
+		displayFolder: BO3 Model Candidate
+		lineageTag: ecdbbe90-595b-4680-92df-dda22fb2828a
+
+	measure 'Rolling Mean Baseline' = SUM('ML_BO3_ExtraTrees_Holdout'[rolling_mean_baseline])
+		formatString: #,0.0
+		displayFolder: BO3 Model Candidate
+		lineageTag: 90381511-1e07-4f63-a7c8-857f4be292cb
+
+	measure 'Extra Trees RMSE' = MAX('ML_BO3_ExtraTrees_Holdout'[rmse])
+		formatString: #,0.0
+		displayFolder: BO3 Model Candidate
+		lineageTag: d0dd4d95-02f9-445b-8fb3-b7adb3813eba
+
+	measure 'Rolling Mean Baseline RMSE' = MAX('ML_BO3_ExtraTrees_Holdout'[rolling_mean_baseline_rmse])
+		formatString: #,0.0
+		displayFolder: BO3 Model Candidate
+		lineageTag: cace4d8e-a241-4466-a732-36fe39294b9f
+
+	column month
+		dataType: string
+		lineageTag: 0e543373-3891-4102-9b96-d14d98e7b885
+		summarizeBy: none
+		sourceColumn: month
+
+	column actual_adjusted_ksi
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b39e1f04-b872-44cf-8f56-2b4b77bb24d2
+		summarizeBy: none
+		sourceColumn: actual_adjusted_ksi
+
+	column predicted_adjusted_ksi
+		dataType: double
+		formatString: #,0.0
+		lineageTag: dd173d0b-e7ba-4872-9e3c-74e63a7900f1
+		summarizeBy: none
+		sourceColumn: predicted_adjusted_ksi
+
+	column rolling_mean_baseline
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 85287bb4-a408-4a8f-87e4-71ecd5d0847a
+		summarizeBy: none
+		sourceColumn: rolling_mean_baseline
+
+	column rmse
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 854f82bf-e3c8-441a-b47a-08bd11b280ba
+		summarizeBy: none
+		sourceColumn: rmse
+
+	column mae
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 6454fa0d-1a8c-4748-8b44-75f4f790f72c
+		summarizeBy: none
+		sourceColumn: mae
+
+	column rolling_mean_baseline_rmse
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 0615aea6-fd33-4086-a9f1-8a7016ec2ef3
+		summarizeBy: none
+		sourceColumn: rolling_mean_baseline_rmse
+
+	column notebook_holdout_rmse
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 876d19ee-c1d6-4579-881c-90ab65720be8
+		summarizeBy: none
+		sourceColumn: notebook_holdout_rmse
+
+	column notebook_cv_rmse
+		dataType: double
+		formatString: #,0.0
+		lineageTag: be00c308-6a53-40f2-874d-5189a1c044ed
+		summarizeBy: none
+		sourceColumn: notebook_cv_rmse
+
+	partition ML_BO3_ExtraTrees_Holdout = m
+		mode: import
+		source =
+				let
+				    Response =
+				        Json.Document(
+				            Web.Contents(
+				                BlackberryApiBaseUrl,
+				                [
+				                    RelativePath = "api/v1/bo3/forecast-performance/",
+				                    Headers = [Accept = "application/json"],
+				                    Timeout = #duration(0, 0, 5, 0)
+				                ]
+				            )
+				        ),
+				    Rows = List.Transform(
+				        Response[results],
+				        (Row) => Row & [
+				            rmse = Response[performance][rmse],
+				            mae = Response[performance][mae],
+				            rolling_mean_baseline_rmse = Response[performance][rolling_mean_baseline_rmse],
+				            notebook_holdout_rmse = Response[performance][notebook_holdout_rmse],
+				            notebook_cv_rmse = Response[performance][notebook_cv_rmse]
+				        ]
+				    ),
+				    Holdout = Table.FromRecords(
+				        Rows,
+				        type table [
+				            month = text,
+				            actual_adjusted_ksi = number,
+				            predicted_adjusted_ksi = number,
+				            rolling_mean_baseline = number,
+				            rmse = number,
+				            mae = number,
+				            rolling_mean_baseline_rmse = number,
+				            notebook_holdout_rmse = nullable number,
+				            notebook_cv_rmse = nullable number
+				        ]
+				    )
+				in
+				    Holdout
+
+	annotation PBI_ResultType = Table
+

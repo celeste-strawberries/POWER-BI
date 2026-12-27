@@ -122,7 +122,7 @@ table Dim_Location
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("dw-project-bg.database.windows.net", "DW_RoadSafety"),
+				    Source = Sql.Database("localhost", "DW_RoadSafety"),
 				    dbo_Dim_Location = Source{[Schema="dbo",Item="Dim_Location"]}[Data],
 				    #"Merged local authority" = Table.NestedJoin(dbo_Dim_Location, {"local_authority_ons_district"}, Ref_LocalAuthority, {"local_authority_ons_district"}, "Ref_LocalAuthority", JoinKind.LeftOuter),
 				    #"Expanded local authority name" = Table.ExpandTableColumn(#"Merged local authority", "Ref_LocalAuthority", {"local_authority_name"}, {"local_authority_name"}),

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "api_cluster_distribution",
+  "position": {
+    "x": 565,
+    "y": 315,
+    "z": 202,
+    "height": 350,
+    "width": 695,
+    "tabOrder": 31
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_BO2_DBSCAN_Scored"
+                    }
+                  },
+                  "Property": "cluster_id"
+                }
+              },
+              "queryRef": "ML_BO2_DBSCAN_Scored.cluster_id",
+              "nativeQueryRef": "DBSCAN cluster",
+              "active": true,
+              "displayName": "DBSCAN cluster"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_BO2_DBSCAN_Scored"
+                    }
+                  },
+                  "Property": "Scored KSI Collisions"
+                }
+              },
+              "queryRef": "ML_BO2_DBSCAN_Scored.Scored KSI Collisions",
+              "nativeQueryRef": "KSI collisions assigned"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Current DBSCAN assignments by cluster (-1 = noise)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DED8E6'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "12b0bb29b90cd5d4542c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ML_BO2_DBSCAN_Scored"
+              }
+            },
+            "Property": "cluster_id"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fc894c9e01b12751757b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ML_BO2_DBSCAN_Scored"
+              }
+            },
+            "Property": "Scored KSI Collisions"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+table ML_BO5_XGBoost_Holdout
+	lineageTag: bf7b755c-db83-4c98-8acd-e141502d5179
+
+	measure 'Scored Holdout Collisions' = COUNTROWS('ML_BO5_XGBoost_Holdout')
+		formatString: #,0
+		displayFolder: BO5 Model Candidate
+		lineageTag: 9678e09a-50a2-4d8c-9723-32f4f175a250
+
+	measure 'Actual Not Attended Rows' = SUM('ML_BO5_XGBoost_Holdout'[actual_not_attended])
+		formatString: #,0
+		displayFolder: BO5 Model Candidate
+		lineageTag: f70bbc72-b2f2-499d-bcd3-11dbb52fbd60
+
+	measure 'Predicted Not Attended Rows' = SUM('ML_BO5_XGBoost_Holdout'[predicted_not_attended])
+		formatString: #,0
+		displayFolder: BO5 Model Candidate
+		lineageTag: 793468b6-dfc3-47db-8a83-f3793d3d8646
+
+	measure 'Model Accuracy' =
+			DIVIDE(
+				COUNTROWS(
+					FILTER(
+						'ML_BO5_XGBoost_Holdout',
+						'ML_BO5_XGBoost_Holdout'[actual_not_attended] = 'ML_BO5_XGBoost_Holdout'[predicted_not_attended]
+					)
+				),
+				[Scored Holdout Collisions]
+			)
+			formatString: 0.0%
+			displayFolder: BO5 Model Candidate
+			lineageTag: 7c18931c-5c07-4575-969b-0f7b06189a23
+		lineageTag: b8de2a84-d375-4182-96b4-8741f414ec8f
+
+	measure 'Precision Not Attended' =
+			DIVIDE(
+				CALCULATE(
+					COUNTROWS('ML_BO5_XGBoost_Holdout'),
+					'ML_BO5_XGBoost_Holdout'[actual_not_attended] = 1,
+					'ML_BO5_XGBoost_Holdout'[predicted_not_attended] = 1
+				),
+				[Predicted Not Attended Rows]
+			)
+			formatString: 0.0%
+			displayFolder: BO5 Model Candidate
+			lineageTag: 8ab236e3-ba99-420e-b61c-1dec9657ba0d
+		lineageTag: 85526d4f-5e8c-4770-ad42-877cf905a4d0
+
+	measure 'Recall Not Attended' =
+			DIVIDE(
+				CALCULATE(
+					COUNTROWS('ML_BO5_XGBoost_Holdout'),
+					'ML_BO5_XGBoost_Holdout'[actual_not_attended] = 1,
+					'ML_BO5_XGBoost_Holdout'[predicted_not_attended] = 1
+				),
+				[Actual Not Attended Rows]
+			)
+			formatString: 0.0%
+			displayFolder: BO5 Model Candidate
+			lineageTag: ee4138ee-2469-4e44-9259-9ea7cf210f4a
+		lineageTag: 9dc0f873-1bd3-4be5-a1c4-3ab58a0e95f9
+
+	measure 'F1 Not Attended' =
+			VAR PrecisionValue = [Precision Not Attended]
+			VAR RecallValue = [Recall Not Attended]
+			RETURN DIVIDE(2 * PrecisionValue * RecallValue, PrecisionValue + RecallValue)
+			formatString: 0.0%
+			displayFolder: BO5 Model Candidate
+			lineageTag: 7cdc8484-5713-4dae-b77d-458980a12442
+		lineageTag: 54ae5a04-62e9-4b8f-948a-de1a69e1046f
+
+	column collision_index
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 3aaf7195-d7e4-4868-9448-184ea43e2b27
+		summarizeBy: none
+		sourceColumn: collision_index
+
+	column collision_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 51be3437-13a3-4fb9-8024-3bff8ff38922
+		summarizeBy: none
+		sourceColumn: collision_year
+
+	column police_force
+		dataType: string
+		lineageTag: 944daa60-89f8-461c-951c-ad6a6b2992eb
+		summarizeBy: none
+		sourceColumn: police_force
+
+	column actual_not_attended
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a2cbfed-ed28-44b9-91a7-074e332a6cdf
+		summarizeBy: none
+		sourceColumn: actual_not_attended
+
+	column predicted_not_attended
+		dataType: int64
+		formatString: 0
+		lineageTag: d1ca718b-6d00-48e9-b0ef-4caea4950b0d
+		summarizeBy: none
+		sourceColumn: predicted_not_attended
+
+	column probability_not_attended
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f56fc8d5-d5b1-479d-b57f-9c65f8f46a4f
+		summarizeBy: none
+		sourceColumn: probability_not_attended
+
+	partition ML_BO5_XGBoost_Holdout = m
+		mode: import
+		source =
+				let
+				    PageSize = 25000,
+				    GetPage = (Page as number) as record =>
+				        Json.Document(
+				            Web.Contents(
+				                BlackberryApiBaseUrl,
+				                [
+				                    RelativePath = "api/v1/bo5/attendance-performance/",
+				                    Query = [
+				                        page = Text.From(Page),
+				                        page_size = Text.From(PageSize)
+				                    ],
+				                    Headers = [Accept = "application/json"],
+				                    Timeout = #duration(0, 0, 5, 0)
+				                ]
+				            )
+				        ),
+				    PageRows = List.Generate(
+				        () => [Current = GetPage(1)],
+				        each [Current] <> null,
+				        each if [Current][next_page] = null then [Current = null] else [Current = GetPage([Current][next_page])],
+				        each [Current][results]
+				    ),
+				    Rows = List.Combine(PageRows),
+				    Selected = List.Transform(
+				        Rows,
+				        each Record.SelectFields(
+				            _,
+				            {
+				                "collision_index",
+				                "collision_year",
+				                "police_force",
+				                "actual_not_attended",
+				                "predicted_not_attended",
+				                "probability_not_attended"
+				            }
+				        )
+				    ),
+				    Holdout = Table.FromRecords(
+				        Selected,
+				        type table [
+				            collision_index = text,
+				            collision_year = Int64.Type,
+				            police_force = text,
+				            actual_not_attended = Int64.Type,
+				            predicted_not_attended = Int64.Type,
+				            probability_not_attended = number
+				        ]
+				    )
+				in
+				    Holdout
+
+	annotation PBI_ResultType = Table
+

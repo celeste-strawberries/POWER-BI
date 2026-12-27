@@ -15,3 +15,4 @@ table 'BO5 Trend Year'
 	partition 'BO5 Trend Year' = calculated
 		mode: import
 		source = DISTINCT ( SELECTCOLUMNS ( Dim_Date, "Year", Dim_Date[year] ) )
+

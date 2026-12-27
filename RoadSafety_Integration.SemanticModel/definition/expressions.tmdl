@@ -1,3 +1,9 @@
+/// Local development endpoint; replace with the deployed HTTPS base URL for service refresh.
+expression BlackberryApiBaseUrl = "http://127.0.0.1:8000" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d85450dd-ead4-4344-ad82-81508999c540
+
+	annotation PBI_ResultType = Text
+
 expression ServerName = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 64d18afe-1af9-5c6a-ae4b-6b64f02c2cef
 

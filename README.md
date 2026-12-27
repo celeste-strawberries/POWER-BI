@@ -25,7 +25,13 @@ uv python pin 3.14
 
 ## Open the Power BI project
 
-Open `RoadSafety_Integration.pbip` in Power BI Desktop, then refresh the report.
+Open `RoadSafety_Integration.pbip` in Power BI Desktop. After a successful refresh,
+save the project; Power BI Desktop keeps the imported model data in the local,
+Git-ignored `RoadSafety_Integration.SemanticModel/.pbi/cache.abf` cache. Reopening
+the saved project should reuse that data. Only choose **Refresh** when you want to
+pull and rescore newer DW rows; that explicitly re-runs the paged API queries and
+can take a long time. The local cache is not included in Git and must be rebuilt
+on another machine.
 
 The scripts use `localhost` and Windows authentication by default. Pass
 `--server`, `--database`, `--auth`, `--user`, or `--password` where supported

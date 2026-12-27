@@ -90,7 +90,7 @@ table Dim_Casualty
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("dw-project-bg.database.windows.net", "DW_RoadSafety"),
+				    Source = Sql.Database("localhost", "DW_RoadSafety"),
 				    dbo_Dim_Casualty = Source{[Schema="dbo",Item="Dim_Casualty"]}[Data],
 				    Dec_0 = Table.AddColumn(dbo_Dim_Casualty, "__dec_casualty_class", each if [casualty_class] = "1" then "Driver or rider" else if [casualty_class] = "2" then "Passenger" else if [casualty_class] = "3" then "Pedestrian" else [casualty_class], type text),
 				    Drop_0 = Table.RemoveColumns(Dec_0, {"casualty_class"}),

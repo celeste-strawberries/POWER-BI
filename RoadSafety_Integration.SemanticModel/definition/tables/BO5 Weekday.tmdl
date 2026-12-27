@@ -35,3 +35,4 @@ table 'BO5 Weekday'
 	partition 'BO5 Weekday' = calculated
 		mode: import
 		source = DATATABLE ( "day_of_week", STRING, "Weekday", STRING, "weekday_sort", INTEGER, { { "1", "Sun", 7 }, { "2", "Mon", 1 }, { "3", "Tue", 2 }, { "4", "Wed", 3 }, { "5", "Thu", 4 }, { "6", "Fri", 5 }, { "7", "Sat", 6 } } )
+

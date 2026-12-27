@@ -64,3 +64,4 @@ table 'BO5 Police Force'
 				    Result
 
 	annotation PBI_ResultType = Table
+

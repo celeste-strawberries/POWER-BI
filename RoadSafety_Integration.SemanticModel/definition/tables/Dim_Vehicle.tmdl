@@ -75,7 +75,7 @@ table Dim_Vehicle
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("dw-project-bg.database.windows.net", "DW_RoadSafety"),
+				    Source = Sql.Database("localhost", "DW_RoadSafety"),
 				    dbo_Dim_Vehicle = Source{[Schema="dbo",Item="Dim_Vehicle"]}[Data],
 				    #"Split Column by Delimiter" = Table.SplitColumn(dbo_Dim_Vehicle, "vehicle_type", Splitter.SplitTextByEachDelimiter({" "}, QuoteStyle.Csv, false), {"vehicle_type.1", "vehicle_type.2"}),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"vehicle_type.1", Int64.Type}, {"vehicle_type.2", type text}}),

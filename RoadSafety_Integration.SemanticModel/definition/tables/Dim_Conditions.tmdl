@@ -115,7 +115,7 @@ table Dim_Conditions
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("dw-project-bg.database.windows.net", "DW_RoadSafety"),
+				    Source = Sql.Database("localhost", "DW_RoadSafety"),
 				    dbo_Dim_Conditions = Source{[Schema="dbo",Item="Dim_Conditions"]}[Data]
 				in
 				    dbo_Dim_Conditions

@@ -74,7 +74,7 @@ table ML_BO1_Crash_Scenario
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("dw-project-bg.database.windows.net", "DW_RoadSafety"),
+				    Source = Sql.Database("localhost", "DW_RoadSafety"),
 				    dbo_ML_BO1_Crash_Scenario = Source{[Schema="dbo",Item="ML_BO1_Crash_Scenario"]}[Data]
 				in
 				    dbo_ML_BO1_Crash_Scenario

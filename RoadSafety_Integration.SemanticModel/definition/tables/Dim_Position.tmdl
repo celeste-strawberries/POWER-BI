@@ -53,7 +53,7 @@ table Dim_Position
 		mode: import
 		source =
 				let
-				    Source = Sql.Database("dw-project-bg.database.windows.net", "DW_RoadSafety"),
+				    Source = Sql.Database("localhost", "DW_RoadSafety"),
 				    dbo_Dim_Position = Source{[Schema="dbo",Item="Dim_Position"]}[Data],
 				    Dec_0 = Table.AddColumn(dbo_Dim_Position, "__dec_pedestrian_location", each if [pedestrian_location] = "0" then "Not a Pedestrian" else if [pedestrian_location] = "1" then "Crossing on pedestrian crossing facility" else if [pedestrian_location] = "2" then "Crossing in zig-zag approach lines" else if [pedestrian_location] = "3" then "Crossing in zig-zag exit lines" else if [pedestrian_location] = "4" then "Crossing elsewhere within 50m. of pedestrian crossing" else if [pedestrian_location] = "5" then "In carriageway, crossing elsewhere" else if [pedestrian_location] = "6" then "On footway or verge" else if [pedestrian_location] = "7" then "On refuge, central island or central reservation" else if [pedestrian_location] = "8" then "In centre of carriageway - not on refuge, island or central reservation" else if [pedestrian_location] = "9" then "In carriageway, not crossing" else if [pedestrian_location] = "10" then "Unknown or other" else if [pedestrian_location] = "-1" then "Data missing or out of range" else [pedestrian_location], type text),
 				    Drop_0 = Table.RemoveColumns(Dec_0, {"pedestrian_location"}),

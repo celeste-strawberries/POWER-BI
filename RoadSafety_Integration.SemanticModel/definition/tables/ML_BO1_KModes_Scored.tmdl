@@ -1,0 +1,193 @@
+table ML_BO1_KModes_Scored
+	lineageTag: 7e01bc30-d8c9-46a4-8e2a-0a2b2414e0a9
+
+	measure 'Scored Collisions' = COUNTROWS('ML_BO1_KModes_Scored')
+		formatString: #,0
+		displayFolder: BO1 Models
+		lineageTag: 43c926a3-f304-40fb-b5b6-3057609d1434
+
+	column collision_index
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 40fdb9c8-73d3-4c50-8f08-1e08ef339c0c
+		summarizeBy: none
+		sourceColumn: collision_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 889c42b8-3c71-46fe-8dc1-d87d5546ad7d
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c71e6415-6269-4c4e-b813-735a12c59291
+		summarizeBy: none
+		sourceColumn: location_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column conditions_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4c135b99-3837-42ef-93e3-d68a7d715cbf
+		summarizeBy: none
+		sourceColumn: conditions_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4c8e8066-febf-41b7-973f-6e69ac35defa
+		summarizeBy: none
+		sourceColumn: severity_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_band
+		dataType: string
+		lineageTag: 99c9ab4a-69d3-4e77-8f87-0ad3a7d0c40e
+		summarizeBy: none
+		sourceColumn: time_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 69745aa0-ce2f-4db4-a62e-ff7fa4b12394
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column season
+		dataType: string
+		lineageTag: 6ddc9d47-405d-487d-9a5f-4c772cc8bb09
+		summarizeBy: none
+		sourceColumn: season
+
+		annotation SummarizationSetBy = Automatic
+
+	column light_label
+		dataType: string
+		lineageTag: 42a9c21e-42b3-4972-8f87-4970557c85d5
+		summarizeBy: none
+		sourceColumn: light_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column weather_label
+		dataType: string
+		lineageTag: 946a15c4-5c29-464c-80c7-6603fbd54d60
+		summarizeBy: none
+		sourceColumn: weather_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column surface_label
+		dataType: string
+		lineageTag: 58e77ea4-5b6e-4908-a918-12d046edbf23
+		summarizeBy: none
+		sourceColumn: surface_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_label
+		dataType: string
+		lineageTag: 4bd7a8ee-3bd0-4f36-a860-a2eec790e824
+		summarizeBy: none
+		sourceColumn: area_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity_label
+		dataType: string
+		lineageTag: 2b41bed8-0a2b-4b6e-93ed-0a6fb4b05805
+		summarizeBy: none
+		sourceColumn: severity_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column kmodes_cluster
+		dataType: int64
+		formatString: 0
+		lineageTag: 025c360c-ec9f-446e-95ba-2c47d640e235
+		summarizeBy: none
+		sourceColumn: kmodes_cluster
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario_name
+		dataType: string
+		lineageTag: 769f8493-102e-4e5e-ab96-246b0ebd459f
+		summarizeBy: none
+		sourceColumn: scenario_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ML_BO1_KModes_Scored = m
+		mode: import
+		source =
+				let
+				    PageSize = 25000,
+				    GetPage = (Page as number) as record =>
+				        Json.Document(
+				            Web.Contents(
+				                BlackberryApiBaseUrl,
+				                [
+				                    RelativePath = "api/v1/bo1/scenarios/",
+				                    Query = [
+				                        page = Text.From(Page),
+				                        page_size = Text.From(PageSize),
+				                        from_year = "2020",
+				                        to_year = Text.From(Date.Year(Date.From(DateTime.LocalNow())))
+				                    ],
+				                    Headers = [Accept = "application/json"],
+				                    Timeout = #duration(0, 0, 5, 0)
+				                ]
+				            )
+				        ),
+				    Responses = List.Generate(
+				        () => [Current = GetPage(1)],
+				        each [Current] <> null,
+				        each if [Current][next_page] = null then [Current = null] else [Current = GetPage([Current][next_page])],
+				        each [Current][results]
+				    ),
+				    Rows = List.Combine(Responses),
+				    Scored = Table.FromRecords(
+				        Rows,
+				        type table [
+				            collision_index = text,
+				            time_key = Int64.Type,
+				            location_key = Int64.Type,
+				            conditions_key = Int64.Type,
+				            severity_key = Int64.Type,
+				            time_band = text,
+				            day_name = text,
+				            season = text,
+				            light_label = text,
+				            weather_label = text,
+				            surface_label = text,
+				            area_label = text,
+				            severity_label = text,
+				            kmodes_cluster = Int64.Type,
+				            scenario_name = text
+				        ]
+				    )
+				in
+				    Scored
+
+	annotation PBI_ResultType = Table
+
