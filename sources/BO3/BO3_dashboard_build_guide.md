@@ -120,18 +120,18 @@ The warehouse currently contains 60 monthly periods from 2020 through 2024. Year
 
 Purpose: present BO3 forecast results for monthly KSI and collisions.
 
-Use the model and forecast logic implemented in `forecast_bo3.py`, not a regional forecast.
+The current dashboard uses the SARIMA trainer in `blackberry-server/models/train_artifacts.py` and serves its fitted artifact through `/api/v1/bo3/sarima-forecast/`. The older `forecast_bo3.py` script still writes results to SQL but is no longer the report's forecast source.
 
 The Python workflow:
 1. Load monthly KSI and collision totals from the warehouse.
 2. Build a complete monthly series.
 3. Hold out the latest 12 known months for validation.
-4. Use SARIMA with the AIC grid search in `forecast_bo3.py`.
+4. Select the SARIMA order with the AIC grid search in the server trainer.
 5. Include the COVID dummy for March 2020 through May 2021.
 6. Refit on all available monthly observations.
 7. Forecast the next 12 months.
 8. Calculate 95% forecast intervals.
-9. Write results to `dbo.Forecast_Monthly`.
+9. Return the training history, holdout backtest, and future forecasts from the Django API. Power BI imports these rows into its existing `BO3_SARIMA_Forecast` semantic table; no `dbo.BO3_SARIMA_Forecast` table is required.
 
 Power BI forecast page visuals:
 - Line chart:

@@ -110,7 +110,7 @@ table LocalDateTable_88ae7ddc-583b-4fdd-a7bf-687c60e07bed
 
 	partition LocalDateTable_88ae7ddc-583b-4fdd-a7bf-687c60e07bed = calculated
 		mode: import
-		source = Calendar(Date(Year(MIN('Forecast_Monthly'[month_start])), 1, 1), Date(Year(MAX('Forecast_Monthly'[month_start])), 12, 31))
+		source = Calendar(Date(Year(MIN('BO3_SARIMA_Forecast'[month_start])), 1, 1), Date(Year(MAX('BO3_SARIMA_Forecast'[month_start])), 12, 31))
 
 	annotation __PBI_LocalDateTable = true
 

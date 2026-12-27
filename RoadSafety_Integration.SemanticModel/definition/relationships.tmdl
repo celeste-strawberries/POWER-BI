@@ -125,7 +125,7 @@ relationship bba6544a-a2fe-4385-b5e4-8a283ef62fd7
 
 relationship 023f5756-884b-43d9-955b-885ff7414cee
 	joinOnDateBehavior: datePartOnly
-	fromColumn: Forecast_Monthly.month_start
+	fromColumn: BO3_SARIMA_Forecast.month_start
 	toColumn: LocalDateTable_88ae7ddc-583b-4fdd-a7bf-687c60e07bed.Date
 
 relationship 42bcbb7a-7588-51b2-84b9-d2c6a49cf4f2

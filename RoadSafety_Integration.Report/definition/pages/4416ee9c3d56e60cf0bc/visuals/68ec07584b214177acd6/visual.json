@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Forecast_Monthly"
+                      "Entity": "BO3_SARIMA_Forecast"
                     }
                   },
                   "Property": "month_start"
                 }
               },
-              "queryRef": "Forecast_Monthly.month_start",
+              "queryRef": "BO3_SARIMA_Forecast.month_start",
               "nativeQueryRef": "month_start",
               "active": true
             }
@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Forecast_Monthly"
+                      "Entity": "BO3_SARIMA_Forecast"
                     }
                   },
                   "Property": "KSI Actual"
                 }
               },
-              "queryRef": "Forecast_Monthly.KSI Actual",
+              "queryRef": "BO3_SARIMA_Forecast.KSI Actual",
               "nativeQueryRef": "KSI Actual"
             },
             {
@@ -53,13 +53,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Forecast_Monthly"
+                      "Entity": "BO3_SARIMA_Forecast"
                     }
                   },
                   "Property": "KSI Forecast"
                 }
               },
-              "queryRef": "Forecast_Monthly.KSI Forecast",
+              "queryRef": "BO3_SARIMA_Forecast.KSI Forecast",
               "nativeQueryRef": "KSI Forecast"
             },
             {
@@ -67,13 +67,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Forecast_Monthly"
+                      "Entity": "BO3_SARIMA_Forecast"
                     }
                   },
                   "Property": "KSI Lower 95"
                 }
               },
-              "queryRef": "Forecast_Monthly.KSI Lower 95",
+              "queryRef": "BO3_SARIMA_Forecast.KSI Lower 95",
               "nativeQueryRef": "KSI Lower 95"
             },
             {
@@ -81,13 +81,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Forecast_Monthly"
+                      "Entity": "BO3_SARIMA_Forecast"
                     }
                   },
                   "Property": "KSI Upper 95"
                 }
               },
-              "queryRef": "Forecast_Monthly.KSI Upper 95",
+              "queryRef": "BO3_SARIMA_Forecast.KSI Upper 95",
               "nativeQueryRef": "KSI Upper 95"
             }
           ]
@@ -111,7 +111,7 @@
             }
           },
           "selector": {
-            "metadata": "Forecast_Monthly.KSI Actual"
+            "metadata": "BO3_SARIMA_Forecast.KSI Actual"
           }
         },
         {
@@ -129,7 +129,7 @@
             }
           },
           "selector": {
-            "metadata": "Forecast_Monthly.KSI Forecast"
+            "metadata": "BO3_SARIMA_Forecast.KSI Forecast"
           }
         },
         {
@@ -147,7 +147,7 @@
             }
           },
           "selector": {
-            "metadata": "Forecast_Monthly.KSI Lower 95"
+            "metadata": "BO3_SARIMA_Forecast.KSI Lower 95"
           }
         },
         {
@@ -165,7 +165,7 @@
             }
           },
           "selector": {
-            "metadata": "Forecast_Monthly.KSI Upper 95"
+            "metadata": "BO3_SARIMA_Forecast.KSI Upper 95"
           }
         }
       ],
@@ -413,5 +413,79 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "94e68f716c3199cdc9ca",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BO3_SARIMA_Forecast"
+              }
+            },
+            "Property": "month_start"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "c5fe73159862abbb5eb2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BO3_SARIMA_Forecast"
+              }
+            },
+            "Property": "KSI Actual"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "88a74185243e4046d072",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BO3_SARIMA_Forecast"
+              }
+            },
+            "Property": "KSI Forecast"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "dcde45f20cc306ca5528",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BO3_SARIMA_Forecast"
+              }
+            },
+            "Property": "KSI Lower 95"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6ad90cda1d37702d68e6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BO3_SARIMA_Forecast"
+              }
+            },
+            "Property": "KSI Upper 95"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

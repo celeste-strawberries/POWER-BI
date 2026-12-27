@@ -209,5 +209,23 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "740a79a176b84e29556e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "API_Model_Insights_Metadata"
+              }
+            },
+            "Property": "BO1 Notebook Details"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

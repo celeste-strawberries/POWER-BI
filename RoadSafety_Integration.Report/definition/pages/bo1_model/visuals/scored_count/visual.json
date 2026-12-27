@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "scored_count",
   "position": {
     "x": 271,
     "y": 172,
     "z": 201,
-    "width": 370,
     "height": 82,
+    "width": 370,
     "tabOrder": 20
   },
   "visual": {
@@ -280,5 +280,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d74c28e95002a5d057ce",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ML_BO1_KModes_Scored"
+              }
+            },
+            "Property": "Scored Collisions"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

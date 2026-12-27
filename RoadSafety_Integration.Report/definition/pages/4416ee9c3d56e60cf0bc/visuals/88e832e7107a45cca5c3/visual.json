@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Forecast_Monthly"
+                      "Entity": "BO3_SARIMA_Forecast"
                     }
                   },
                   "Property": "KSI Forecast Next 12M"
                 }
               },
-              "queryRef": "Forecast_Monthly.KSI Forecast Next 12M",
+              "queryRef": "BO3_SARIMA_Forecast.KSI Forecast Next 12M",
               "nativeQueryRef": "KSI Forecast Next 12M"
             }
           ]

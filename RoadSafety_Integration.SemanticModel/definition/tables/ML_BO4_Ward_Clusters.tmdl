@@ -6,8 +6,7 @@ table ML_BO4_Ward_Clusters
 		displayFolder: BO4 Model Candidate
 		lineageTag: 93d48f04-48fa-4635-8b62-4da46f690dda
 
-	measure 'Ward Cluster Count' =
-			COUNTROWS(VALUES('ML_BO4_Ward_Clusters'[cluster_id])) + 0
+	measure 'Ward Cluster Count' = COUNTROWS(VALUES('ML_BO4_Ward_Clusters'[cluster_id])) + 0
 		formatString: #,0
 		displayFolder: BO4 Model Candidate
 		lineageTag: 7f23fdc5-d41b-4adb-a3a3-678479ccd0eb

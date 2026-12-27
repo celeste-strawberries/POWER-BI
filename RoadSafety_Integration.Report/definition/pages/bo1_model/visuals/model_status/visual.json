@@ -202,5 +202,23 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "af14c12293dd4947d591",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "API_Model_Insights_Metadata"
+              }
+            },
+            "Property": "BO1 Model Description"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

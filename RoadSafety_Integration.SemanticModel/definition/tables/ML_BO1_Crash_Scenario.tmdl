@@ -3,11 +3,12 @@ table ML_BO1_Crash_Scenario
 
 	column collision_index
 		dataType: string
-		isHidden
 		isKey
 		lineageTag: 5bc72721-c3de-5197-8b32-c23b1c8a4a77
 		summarizeBy: none
 		sourceColumn: collision_index
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

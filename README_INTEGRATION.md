@@ -12,10 +12,11 @@ Ouvrir **`RoadSafety_Integration.pbip`** (un seul rapport, un seul modèle séma
 | BO5 · Police response | BO5 · Module (accueil), 1 Overview, 2 Where, 3 When & which |
 
 ## Étapes pour que tout fonctionne
-1. **Base SQL** : `DW_RoadSafety` doit contenir les tables du DW (ETL) + `Forecast_Monthly` (BO3) + `ML_BO4_Rules` (BO4) + `ML_BO2_Hotspots` / `ML_BO2_Hotspot_Points` (BO2). Les noms des autorités locales viennent d'une liste intégrée au modèle ; aucune base de staging n'est requise.
+1. **Base SQL** : `DW_RoadSafety` doit contenir les tables du DW (ETL) + `ML_BO4_Rules` (BO4) + `ML_BO2_Hotspots` / `ML_BO2_Hotspot_Points` (BO2). Le forecast BO3 est maintenant demandé à l'API SARIMA de Blackberry ; `BO3_SARIMA_Forecast` reste une table du modèle sémantique, mais n'a plus besoin d'exister dans SQL. Les noms des autorités locales viennent d'une liste intégrée au modèle ; aucune base de staging n'est requise.
 2. **Tables ML de BO1** (une seule fois) : double-cliquer `sources/BO1_ml/SETUP_ML_TABLES.bat`
    (crée `ML_BO1_Network_Archetype`, `ML_BO1_Crash_Scenario`, `ML_BO1_Model_Summary` dans `DW_RoadSafety`).
 2b. **Hotspots DBSCAN de BO2** (une seule fois) : double-cliquer `sources/BO2_ml/run_dbscan.bat` (modifier `SERVER` si besoin). Le script crée `ML_BO2_Hotspots` et `ML_BO2_Hotspot_Points` dans `DW_RoadSafety`.
+2c. **Forecast SARIMA de BO3** : dans `blackberry-server`, lancer `uv run --project . --no-sync python -m models.train_artifacts --bos 3`. Cela entraîne les artefacts BO3 et crée `models/artifacts/bo3_sarima.pkl`. Démarrer ensuite Django avant l'actualisation Power BI ; l'API fournit le forecast dans `BO3_SARIMA_Forecast`.
 3. **Serveur SQL** : un paramètre **`ServerName`** (défaut `localhost`) remplace l'ancien `SELIM` codé en dur dans toutes les tables.
    Pour Azure, mettre `dw-project-bg.database.windows.net` dans Power BI Desktop → *Transformer les données → Modifier les paramètres*.
 4. **Authentification Azure SQL** : à l'actualisation, choisir **Base de données** et saisir l'identifiant `dw-project` ainsi que le mot de passe dans la boîte d'identification Power BI. Si Power BI réutilise d'anciens identifiants : *Fichier → Options et paramètres → Paramètres de la source de données*.

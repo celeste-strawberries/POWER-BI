@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Forecast_Monthly"
+                      "Entity": "BO3_SARIMA_Forecast"
                     }
                   },
                   "Property": "Collisions Forecast Next 12M"
                 }
               },
-              "queryRef": "Forecast_Monthly.Collisions Forecast Next 12M",
+              "queryRef": "BO3_SARIMA_Forecast.Collisions Forecast Next 12M",
               "nativeQueryRef": "Collisions Forecast Next 12M"
             }
           ]
