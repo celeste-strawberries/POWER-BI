@@ -83,12 +83,12 @@ table ML_BO4_Ward_Clusters
 				    Clusters = Table.FromRecords(
 				        Rows,
 				        type table [
-				            collision_index = text,
-				            vehicle_reference = text,
-				            collision_year = Int64.Type,
-				            cluster_id = Int64.Type,
-				            training_silhouette_sample = number,
-				            vehicle_count = Int64.Type
+				            collision_index = nullable text,
+				            vehicle_reference = nullable text,
+				            collision_year = nullable Int64.Type,
+				            cluster_id = nullable Int64.Type,
+				            training_silhouette_sample = nullable number,
+				            vehicle_count = nullable Int64.Type
 				        ],
 				        MissingField.UseNull
 				    )

@@ -98,13 +98,13 @@ table ML_BO2_DBSCAN_Scored
 				    Scored = Table.FromRecords(
 				        Rows,
 				        type table [
-				            collision_index = text,
-				            collision_year = Int64.Type,
-				            severity_code = text,
-				            cluster_id = Int64.Type,
-				            nearest_core_distance_km = number,
-				            cluster_label = text,
-				            collision_count = Int64.Type
+				            collision_index = nullable text,
+				            collision_year = nullable Int64.Type,
+				            severity_code = nullable text,
+				            cluster_id = nullable Int64.Type,
+				            nearest_core_distance_km = nullable number,
+				            cluster_label = nullable text,
+				            collision_count = nullable Int64.Type
 				        ],
 				        MissingField.UseNull
 				    )

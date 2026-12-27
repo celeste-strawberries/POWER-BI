@@ -168,22 +168,22 @@ table ML_BO1_KModes_Scored
 				    Scored = Table.FromRecords(
 				        Rows,
 				        type table [
-				            collision_index = text,
-				            time_key = Int64.Type,
-				            location_key = Int64.Type,
-				            conditions_key = Int64.Type,
-				            severity_key = Int64.Type,
-				            time_band = text,
-				            day_name = text,
-				            season = text,
-				            light_label = text,
-				            weather_label = text,
-				            surface_label = text,
-				            area_label = text,
-				            severity_label = text,
-				            kmodes_cluster = Int64.Type,
-				            scenario_name = text,
-				            collision_count = Int64.Type
+				            collision_index = nullable text,
+				            time_key = nullable Int64.Type,
+				            location_key = nullable Int64.Type,
+				            conditions_key = nullable Int64.Type,
+				            severity_key = nullable Int64.Type,
+				            time_band = nullable text,
+				            day_name = nullable text,
+				            season = nullable text,
+				            light_label = nullable text,
+				            weather_label = nullable text,
+				            surface_label = nullable text,
+				            area_label = nullable text,
+				            severity_label = nullable text,
+				            kmodes_cluster = nullable Int64.Type,
+				            scenario_name = nullable text,
+				            collision_count = nullable Int64.Type
 				        ],
 				        MissingField.UseNull
 				    )

@@ -136,15 +136,15 @@ table ML_BO5_XGBoost_Holdout
 				    Holdout = Table.FromRecords(
 				        Rows,
 				        type table [
-				            collision_index = text,
-				            collision_year = Int64.Type,
-				            police_force = text,
-				            actual_not_attended = Int64.Type,
-				            predicted_not_attended = Int64.Type,
-				            probability_not_attended = number,
-				            holdout_count = Int64.Type,
-				            correct_count = Int64.Type,
-				            true_positive_count = Int64.Type
+				            collision_index = nullable text,
+				            collision_year = nullable Int64.Type,
+				            police_force = nullable text,
+				            actual_not_attended = nullable Int64.Type,
+				            predicted_not_attended = nullable Int64.Type,
+				            probability_not_attended = nullable number,
+				            holdout_count = nullable Int64.Type,
+				            correct_count = nullable Int64.Type,
+				            true_positive_count = nullable Int64.Type
 				        ],
 				        MissingField.UseNull
 				    )

@@ -116,13 +116,13 @@ table ML_BO3_ExtraTrees_Holdout
 				    Holdout = Table.FromRecords(
 				        Rows,
 				        type table [
-				            month = text,
-				            actual_adjusted_ksi = number,
-				            predicted_adjusted_ksi = number,
-				            rolling_mean_baseline = number,
-				            rmse = number,
-				            mae = number,
-				            rolling_mean_baseline_rmse = number,
+				            month = nullable text,
+				            actual_adjusted_ksi = nullable number,
+				            predicted_adjusted_ksi = nullable number,
+				            rolling_mean_baseline = nullable number,
+				            rmse = nullable number,
+				            mae = nullable number,
+				            rolling_mean_baseline_rmse = nullable number,
 				            notebook_holdout_rmse = nullable number,
 				            notebook_cv_rmse = nullable number
 				        ]
