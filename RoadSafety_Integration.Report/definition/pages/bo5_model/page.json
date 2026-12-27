@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "bo5_model",
-  "displayName": "BO5 ? Model insights",
+  "displayName": "BO5 · Model insights",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1480,

@@ -15,6 +15,8 @@
 ## Model-page visuals
 - [ ] Add API-backed notebook score, training details, and useful model metrics to each BO page.
 - [x] Fix the BO2 DBSCAN visual and confirm it renders correctly in Power BI Desktop.
+- [x] Standardize BO5 page headers and Model Insights spacing.
+- [ ] Verify visual consistency across all BO5 pages in Power BI Desktop.
 - [ ] Fix remaining blank, clipped, or inconsistent model visuals; keep BO5 aligned with the other BO pages.
 - [ ] Verify each page against the refreshed API data.
 
