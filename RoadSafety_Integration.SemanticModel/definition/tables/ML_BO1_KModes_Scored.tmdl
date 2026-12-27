@@ -6,6 +6,16 @@ table ML_BO1_KModes_Scored
 		displayFolder: BO1 Models
 		lineageTag: 43c926a3-f304-40fb-b5b6-3057609d1434
 
+	measure 'K-Modes Scenario Count' = DISTINCTCOUNT('ML_BO1_KModes_Scored'[kmodes_cluster]) + 0
+		formatString: #,0
+		displayFolder: BO1 Models
+		lineageTag: 4429796e-9f79-4c67-98cb-11fc30ea1f55
+
+	measure 'Average Collisions per Scenario' = DIVIDE([Scored Collisions], [K-Modes Scenario Count])
+		formatString: #,0
+		displayFolder: BO1 Models
+		lineageTag: f3cd380c-2c46-40f0-8a8b-d43a92cb793c
+
 	column collision_index
 		dataType: string
 		isHidden

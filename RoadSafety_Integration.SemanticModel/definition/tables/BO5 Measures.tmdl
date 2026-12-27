@@ -18,6 +18,32 @@ table 'BO5 Measures'
 		displayFolder: 6 ML model
 		lineageTag: 2b7a3e41-4e50-4a33-9f19-5fbb7e030114
 
+	measure 'ML Holdout Precision' =
+			DIVIDE (
+				SUM ( 'ML_BO5_XGBoost_Holdout'[true_positive_count] ),
+				SUM ( 'ML_BO5_XGBoost_Holdout'[predicted_not_attended] )
+			)
+		formatString: 0.0%
+		displayFolder: 6 ML model
+		lineageTag: 82aee93a-8cd6-4872-995d-7da6919ef4b4
+
+	measure 'ML Holdout Recall' =
+			DIVIDE (
+				SUM ( 'ML_BO5_XGBoost_Holdout'[true_positive_count] ),
+				SUM ( 'ML_BO5_XGBoost_Holdout'[actual_not_attended] )
+			)
+		formatString: 0.0%
+		displayFolder: 6 ML model
+		lineageTag: 22583d87-b3ce-46a2-9870-aff8ce5a8de0
+
+	measure 'ML Holdout F1' =
+			VAR PrecisionValue = [ML Holdout Precision]
+			VAR RecallValue = [ML Holdout Recall]
+			RETURN DIVIDE ( 2 * PrecisionValue * RecallValue, PrecisionValue + RecallValue )
+		formatString: 0.0%
+		displayFolder: 6 ML model
+		lineageTag: 5af3e294-8f78-41d9-bd19-2e6a7eae949d
+
 	/// Collisions where a police officer attended the scene.
 	measure Attended = CALCULATE ( [BO5 Collisions], Fact_Collision[police_attended] = TRUE () )
 		formatString: #,0

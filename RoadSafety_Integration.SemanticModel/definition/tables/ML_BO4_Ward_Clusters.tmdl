@@ -8,15 +8,19 @@ table ML_BO4_Ward_Clusters
 
 	measure 'Ward Cluster Count' =
 			COUNTROWS(VALUES('ML_BO4_Ward_Clusters'[cluster_id])) + 0
-			formatString: #,0
-			displayFolder: BO4 Model Candidate
-			lineageTag: 7f23fdc5-d41b-4adb-a3a3-678479ccd0eb
-		lineageTag: 5c8b8625-0925-40e5-af4a-f9f9bb36718f
+		formatString: #,0
+		displayFolder: BO4 Model Candidate
+		lineageTag: 7f23fdc5-d41b-4adb-a3a3-678479ccd0eb
 
 	measure 'Training Silhouette' = MAX('ML_BO4_Ward_Clusters'[training_silhouette_sample])
 		formatString: 0.000
 		displayFolder: BO4 Model Candidate
 		lineageTag: 6784bf97-63f6-4317-b959-75b539763e9c
+
+	measure 'Scored Years' = DISTINCTCOUNT('ML_BO4_Ward_Clusters'[collision_year]) + 0
+		formatString: #,0
+		displayFolder: BO4 Model Candidate
+		lineageTag: 37d72822-5a00-493d-823b-4fd11f36771a
 
 	column collision_index
 		dataType: string

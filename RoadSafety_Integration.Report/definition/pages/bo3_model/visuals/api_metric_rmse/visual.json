@@ -3,11 +3,11 @@
   "name": "api_metric_rmse",
   "position": {
     "x": 280,
-    "y": 315,
+    "y": 172,
     "z": 201,
-    "width": 260,
-    "height": 120,
-    "tabOrder": 30
+    "width": 270,
+    "height": 82,
+    "tabOrder": 20
   },
   "visual": {
     "visualType": "card",
@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "ML_BO3_ExtraTrees_Holdout.Extra Trees RMSE",
-              "nativeQueryRef": "2024 holdout RMSE"
+              "nativeQueryRef": "Candidate RMSE"
             }
           ]
         }
@@ -47,7 +47,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Extra Trees RMSE (2024 holdout)'"
+                  "Value": "'Candidate RMSE'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
@@ -79,6 +86,52 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2B1B3D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

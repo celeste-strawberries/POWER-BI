@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "api_metric_noise",
   "position": {
-    "x": 280,
-    "y": 315,
+    "x": 860,
+    "y": 172,
     "z": 201,
-    "height": 120,
-    "width": 260,
-    "tabOrder": 30
+    "height": 82,
+    "width": 270,
+    "tabOrder": 22
   },
   "visual": {
     "visualType": "card",
@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "ML_BO2_DBSCAN_Scored.DBSCAN Noise Share",
-              "nativeQueryRef": "DBSCAN Noise Share"
+              "nativeQueryRef": "Noise share"
             }
           ]
         }
@@ -47,7 +47,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Noise share in refreshed rows'"
+                  "Value": "'Noise share'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
@@ -89,7 +96,46 @@
     "objects": {
       "labels": [
         {
-          "properties": {}
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2B1B3D'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
         }
       ]
     }

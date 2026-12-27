@@ -3,10 +3,11 @@
   "name": "model_status",
   "position": {
     "x": 212,
-    "y": 545,
+    "y": 80,
     "z": 203,
-    "height": 100,
-    "width": 980
+    "height": 82,
+    "width": 980,
+    "tabOrder": 10
   },
   "visual": {
     "visualType": "card",

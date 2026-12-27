@@ -2,44 +2,174 @@ table API_Model_Insights_Metadata
 	lineageTag: ccad1722-615a-4f2a-962a-60a6b22b0b35
 
 	measure 'BO1 Model Description' =
-			CALCULATE(
-				SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
-				'API_Model_Insights_Metadata'[business_object] = 1
+			SUBSTITUTE(
+				SUBSTITUTE(
+					CALCULATE(
+						SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
+						'API_Model_Insights_Metadata'[business_object] = 1
+					),
+					"; ",
+					";" & UNICHAR(10)
+				),
+				". ",
+				"." & UNICHAR(10)
 			)
 		displayFolder: Model Insights
 		lineageTag: 351ea0ca-4fac-4369-b21a-a13cbbc44e0e
 
 	measure 'BO2 Model Description' =
-			CALCULATE(
-				SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
-				'API_Model_Insights_Metadata'[business_object] = 2
+			SUBSTITUTE(
+				SUBSTITUTE(
+					CALCULATE(
+						SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
+						'API_Model_Insights_Metadata'[business_object] = 2
+					),
+					"; ",
+					";" & UNICHAR(10)
+				),
+				". ",
+				"." & UNICHAR(10)
 			)
 		displayFolder: Model Insights
 		lineageTag: 2c20a19c-ebeb-45e3-a67e-6d676f092acc
 
 	measure 'BO3 Model Description' =
-			CALCULATE(
-				SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
-				'API_Model_Insights_Metadata'[business_object] = 3
+			SUBSTITUTE(
+				SUBSTITUTE(
+					CALCULATE(
+						SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
+						'API_Model_Insights_Metadata'[business_object] = 3
+					),
+					"; ",
+					";" & UNICHAR(10)
+				),
+				". ",
+				"." & UNICHAR(10)
 			)
 		displayFolder: Model Insights
 		lineageTag: dbfd0c0d-ef91-4c97-870c-a3013b8c212d
 
 	measure 'BO4 Model Description' =
-			CALCULATE(
-				SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
-				'API_Model_Insights_Metadata'[business_object] = 4
+			SUBSTITUTE(
+				SUBSTITUTE(
+					CALCULATE(
+						SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
+						'API_Model_Insights_Metadata'[business_object] = 4
+					),
+					"; ",
+					";" & UNICHAR(10)
+				),
+				". ",
+				"." & UNICHAR(10)
 			)
 		displayFolder: Model Insights
 		lineageTag: 6fabd022-bdb9-4345-bc86-d5ee8e74b825
 
 	measure 'BO5 Model Description' =
-			CALCULATE(
-				SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
-				'API_Model_Insights_Metadata'[business_object] = 5
+			SUBSTITUTE(
+				SUBSTITUTE(
+					CALCULATE(
+						SELECTEDVALUE('API_Model_Insights_Metadata'[description]),
+						'API_Model_Insights_Metadata'[business_object] = 5
+					),
+					"; ",
+					";" & UNICHAR(10)
+				),
+				". ",
+				"." & UNICHAR(10)
 			)
 		displayFolder: Model Insights
 		lineageTag: 432442ae-c80a-487a-8392-885b0edebbcd
+
+	measure 'BO1 Notebook Details' =
+			VAR ScoreText =
+				CALCULATE(
+					SELECTEDVALUE('API_Model_Insights_Metadata'[notebook_score_text]),
+					'API_Model_Insights_Metadata'[business_object] = 1
+				)
+			VAR TrainingText =
+				CALCULATE(
+					SELECTEDVALUE('API_Model_Insights_Metadata'[training_details]),
+					'API_Model_Insights_Metadata'[business_object] = 1
+				)
+			RETURN
+				ScoreText
+					& UNICHAR(10)
+					& SUBSTITUTE(TrainingText, " | ", UNICHAR(10))
+		displayFolder: Model Insights
+		lineageTag: 9ac8c0da-8fcc-462b-a289-11debb7b58df
+
+	measure 'BO2 Notebook Details' =
+			VAR ScoreText =
+				CALCULATE(
+					SELECTEDVALUE('API_Model_Insights_Metadata'[notebook_score_text]),
+					'API_Model_Insights_Metadata'[business_object] = 2
+				)
+			VAR TrainingText =
+				CALCULATE(
+					SELECTEDVALUE('API_Model_Insights_Metadata'[training_details]),
+					'API_Model_Insights_Metadata'[business_object] = 2
+				)
+			RETURN
+				ScoreText
+					& UNICHAR(10)
+					& SUBSTITUTE(TrainingText, " | ", UNICHAR(10))
+		displayFolder: Model Insights
+		lineageTag: 2aa27c7d-ab7d-4079-9025-fcbfe182223c
+
+	measure 'BO3 Notebook Details' =
+			VAR ScoreText =
+				CALCULATE(
+					SELECTEDVALUE('API_Model_Insights_Metadata'[notebook_score_text]),
+					'API_Model_Insights_Metadata'[business_object] = 3
+				)
+			VAR TrainingText =
+				CALCULATE(
+					SELECTEDVALUE('API_Model_Insights_Metadata'[training_details]),
+					'API_Model_Insights_Metadata'[business_object] = 3
+				)
+			RETURN
+				ScoreText
+					& UNICHAR(10)
+					& SUBSTITUTE(TrainingText, " | ", UNICHAR(10))
+		displayFolder: Model Insights
+		lineageTag: cd5012e4-ee2b-4f2b-8734-0bc52800f356
+
+	measure 'BO4 Notebook Details' =
+			VAR ScoreText =
+				CALCULATE(
+					SELECTEDVALUE('API_Model_Insights_Metadata'[notebook_score_text]),
+					'API_Model_Insights_Metadata'[business_object] = 4
+				)
+			VAR TrainingText =
+				CALCULATE(
+					SELECTEDVALUE('API_Model_Insights_Metadata'[training_details]),
+					'API_Model_Insights_Metadata'[business_object] = 4
+				)
+			RETURN
+				ScoreText
+					& UNICHAR(10)
+					& SUBSTITUTE(TrainingText, " | ", UNICHAR(10))
+		displayFolder: Model Insights
+		lineageTag: 90b1562c-7a40-4c2c-a1be-6568ab7f5c8d
+
+	measure 'BO5 Notebook Details' =
+			VAR ScoreText =
+				CALCULATE(
+					SELECTEDVALUE('API_Model_Insights_Metadata'[notebook_score_text]),
+					'API_Model_Insights_Metadata'[business_object] = 5
+				)
+			VAR TrainingText =
+				CALCULATE(
+					SELECTEDVALUE('API_Model_Insights_Metadata'[training_details]),
+					'API_Model_Insights_Metadata'[business_object] = 5
+				)
+			RETURN
+				ScoreText
+					& UNICHAR(10)
+					& SUBSTITUTE(TrainingText, " | ", UNICHAR(10))
+		displayFolder: Model Insights
+		lineageTag: acc1997b-fd0b-4f28-94c3-51a1fd7444bc
 
 	column business_object
 		dataType: int64

@@ -26,6 +26,44 @@ table ML_BO3_ExtraTrees_Holdout
 		displayFolder: BO3 Model Candidate
 		lineageTag: cace4d8e-a241-4466-a732-36fe39294b9f
 
+	measure 'Extra Trees MAE' = MAX('ML_BO3_ExtraTrees_Holdout'[mae])
+		formatString: #,0.0
+		displayFolder: BO3 Model Candidate
+		lineageTag: 2445ee8f-e868-497b-a153-e4e93175f2d6
+
+	measure 'RMSE Improvement vs Baseline' =
+			DIVIDE(
+				[Rolling Mean Baseline RMSE] - [Extra Trees RMSE],
+				[Rolling Mean Baseline RMSE]
+			)
+		formatString: 0.0%
+		displayFolder: BO3 Model Candidate
+		lineageTag: e0ccfb03-f086-4338-9a10-6b6f37b41d1c
+
+	measure 'Extra Trees Absolute Error' =
+			SUMX(
+				'ML_BO3_ExtraTrees_Holdout',
+				ABS(
+					'ML_BO3_ExtraTrees_Holdout'[actual_adjusted_ksi]
+						- 'ML_BO3_ExtraTrees_Holdout'[predicted_adjusted_ksi]
+				)
+			)
+		formatString: #,0.0
+		displayFolder: BO3 Model Candidate
+		lineageTag: 57b3e0b0-c228-4958-a5d5-68c3d776bcc9
+
+	measure 'Baseline Absolute Error' =
+			SUMX(
+				'ML_BO3_ExtraTrees_Holdout',
+				ABS(
+					'ML_BO3_ExtraTrees_Holdout'[actual_adjusted_ksi]
+						- 'ML_BO3_ExtraTrees_Holdout'[rolling_mean_baseline]
+				)
+			)
+		formatString: #,0.0
+		displayFolder: BO3 Model Candidate
+		lineageTag: e69e1adf-e92e-42a9-8951-88b28adf21c9
+
 	column month
 		dataType: string
 		lineageTag: 0e543373-3891-4102-9b96-d14d98e7b885

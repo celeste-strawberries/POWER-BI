@@ -26,6 +26,24 @@ table ML_BO2_DBSCAN_Scored
 		displayFolder: BO2 Models
 		lineageTag: 333bb7b8-6ab0-4bd2-b7ec-7c6570d123ac
 
+	measure 'Noise KSI Collisions' =
+			CALCULATE(
+				[Scored KSI Collisions],
+				'ML_BO2_DBSCAN_Scored'[cluster_id] = -1
+			)
+		formatString: #,0
+		displayFolder: BO2 Models
+		lineageTag: 3b04972b-7815-4b9b-acd9-0ef041a30da9
+
+	measure 'Clustered KSI Collisions' =
+			CALCULATE(
+				[Scored KSI Collisions],
+				'ML_BO2_DBSCAN_Scored'[cluster_id] >= 0
+			)
+		formatString: #,0
+		displayFolder: BO2 Models
+		lineageTag: 5b387b10-6a5a-4763-ad09-6a8dee23d673
+
 	column collision_index
 		dataType: string
 		isHidden

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "api_holdout_comparison",
   "position": {
-    "x": 565,
-    "y": 315,
+    "x": 280,
+    "y": 270,
     "z": 202,
-    "width": 695,
-    "height": 350,
-    "tabOrder": 31
+    "width": 555,
+    "height": 255,
+    "tabOrder": 30
   },
   "visual": {
     "visualType": "barChart",
@@ -95,7 +95,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Observed vs candidate and baseline (2024 one-step holdout)'"
+                  "Value": "'2024 monthly holdout: actual vs prediction'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
                 }
               }
             }
