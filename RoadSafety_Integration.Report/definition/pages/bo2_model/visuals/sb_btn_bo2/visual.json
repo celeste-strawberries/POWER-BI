@@ -298,7 +298,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'bo2_home'"
+                  "Value": "'bo2_where'"
                 }
               }
             },

@@ -19,7 +19,7 @@
 - [ ] Verify each page against the refreshed API data.
 
 ## Report navigation
-- [ ] Remove the empty BO1, BO2, and BO5 intro pages and redirect their module buttons.
+- [x] Remove the empty BO1, BO2, and BO5 intro pages and redirect their module buttons.
 - [ ] Verify navigation and page ordering in Power BI Desktop.
 
 ## Change workflow

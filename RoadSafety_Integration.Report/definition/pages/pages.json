@@ -1,13 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
-    "bo1_home",
     "bo1_overview",
     "bo1_when",
     "bo1_conditions",
     "bo1_who",
     "bo1_model",
-    "bo2_home",
     "bo2_where",
     "bo2_deprivation",
     "bo2_risk_score",
@@ -27,7 +25,6 @@
     "p4",
     "p5",
     "bo4_model",
-    "bo5_home",
     "bo5_overview",
     "bo5_where",
     "bo5_when",
