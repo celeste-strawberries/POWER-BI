@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'  ›  When'"
+                  "Value": "'  ›  Vehicle profile'"
                 }
               }
             },
@@ -248,14 +248,14 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'bo1_when'"
+                  "Value": "'p2'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'BO1 - When'"
+                  "Value": "'Vehicle profile'"
                 }
               }
             }

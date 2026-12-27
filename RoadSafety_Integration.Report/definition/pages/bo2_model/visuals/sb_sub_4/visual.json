@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'  ›  Who'"
+                  "Value": "'  ›  Urban vs rural'"
                 }
               }
             },
@@ -248,14 +248,14 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'bo1_who'"
+                  "Value": "'bo2_urban_rural'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'BO1 - Who'"
+                  "Value": "'Urban vs rural'"
                 }
               }
             }

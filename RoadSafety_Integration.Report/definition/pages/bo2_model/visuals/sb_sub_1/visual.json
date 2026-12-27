@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'  ›  Overview'"
+                  "Value": "'  ›  Where'"
                 }
               }
             },
@@ -248,14 +248,14 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'bo1_overview'"
+                  "Value": "'bo2_where'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'BO1 - Overview'"
+                  "Value": "'Where'"
                 }
               }
             }

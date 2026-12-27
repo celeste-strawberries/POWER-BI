@@ -248,14 +248,14 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'bo1_overview'"
+                  "Value": "'bo5_overview'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'BO1 - Overview'"
+                  "Value": "'BO5 · Overview'"
                 }
               }
             }

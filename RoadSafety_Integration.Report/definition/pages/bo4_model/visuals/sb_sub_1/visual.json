@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'  ›  Overview'"
+                  "Value": "'  ›  Driver profile'"
                 }
               }
             },
@@ -248,14 +248,14 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'bo1_overview'"
+                  "Value": "'p1'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'BO1 - Overview'"
+                  "Value": "'Driver profile'"
                 }
               }
             }

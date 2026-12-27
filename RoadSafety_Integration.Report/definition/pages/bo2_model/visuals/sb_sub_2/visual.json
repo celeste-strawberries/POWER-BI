@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'  ›  When'"
+                  "Value": "'  ›  Deprivation'"
                 }
               }
             },
@@ -248,14 +248,14 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'bo1_when'"
+                  "Value": "'bo2_deprivation'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'BO1 - When'"
+                  "Value": "'Deprivation'"
                 }
               }
             }

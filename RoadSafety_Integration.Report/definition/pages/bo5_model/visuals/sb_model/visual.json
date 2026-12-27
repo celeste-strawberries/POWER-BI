@@ -3,11 +3,11 @@
   "name": "sb_model",
   "position": {
     "x": 12,
-    "y": 572,
-    "z": 315,
+    "y": 536,
+    "z": 314,
     "height": 32,
     "width": 176,
-    "tabOrder": 315
+    "tabOrder": 314
   },
   "visual": {
     "visualType": "actionButton",
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'  ?  Model insights'"
+                  "Value": "'  ›  Model insights'"
                 }
               }
             },

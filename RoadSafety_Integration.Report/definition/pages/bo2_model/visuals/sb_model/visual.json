@@ -4,10 +4,10 @@
   "position": {
     "x": 12,
     "y": 644,
-    "z": 315,
+    "z": 317,
     "height": 32,
     "width": 176,
-    "tabOrder": 315
+    "tabOrder": 317
   },
   "visual": {
     "visualType": "actionButton",
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'  ?  Model insights'"
+                  "Value": "'  ›  Model insights'"
                 }
               }
             },

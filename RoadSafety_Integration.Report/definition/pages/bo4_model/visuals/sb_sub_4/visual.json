@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'  ›  Who'"
+                  "Value": "'  ›  Manoeuvre & impact'"
                 }
               }
             },
@@ -248,14 +248,14 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'bo1_who'"
+                  "Value": "'p4'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'BO1 - Who'"
+                  "Value": "'Manoeuvre & impact'"
                 }
               }
             }

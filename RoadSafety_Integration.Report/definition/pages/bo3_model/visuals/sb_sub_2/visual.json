@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'  ›  When'"
+                  "Value": "'  ›  Severity trends'"
                 }
               }
             },
@@ -248,14 +248,14 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'bo1_when'"
+                  "Value": "'ceca8b404718b866ce72'"
                 }
               }
             },
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'BO1 - When'"
+                  "Value": "'Severity trends'"
                 }
               }
             }
