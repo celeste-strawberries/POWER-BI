@@ -11,6 +11,28 @@
   },
   "visual": {
     "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ML_BO2_DBSCAN_Scored"
+                    }
+                  },
+                  "Property": "DBSCAN Noise Share"
+                }
+              },
+              "queryRef": "ML_BO2_DBSCAN_Scored.DBSCAN Noise Share",
+              "nativeQueryRef": "DBSCAN Noise Share"
+            }
+          ]
+        }
+      }
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -61,6 +83,13 @@
               }
             }
           }
+        }
+      ]
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {}
         }
       ]
     }

@@ -13,9 +13,8 @@ table ML_BO2_DBSCAN_Scored
 					'ML_BO2_DBSCAN_Scored'[cluster_id] >= 0
 				)
 			) + 0
-			formatString: #,0
-			displayFolder: BO2 Models
-			lineageTag: 8ffbb7cf-b41e-4a2b-adeb-9759b0b0f5b1
+		formatString: #,0
+		displayFolder: BO2 Models
 		lineageTag: ffd3d29f-5658-4e97-9ca3-f6da0f5cf94b
 
 	measure 'DBSCAN Noise Share' =
@@ -23,9 +22,8 @@ table ML_BO2_DBSCAN_Scored
 				CALCULATE([Scored KSI Collisions], 'ML_BO2_DBSCAN_Scored'[cluster_id] = -1),
 				[Scored KSI Collisions]
 			)
-			formatString: 0.0%
-			displayFolder: BO2 Models
-			lineageTag: 4dd32243-64c0-41fa-ac6d-9e4fb2a4f588
+		formatString: 0.0%
+		displayFolder: BO2 Models
 		lineageTag: 333bb7b8-6ab0-4bd2-b7ec-7c6570d123ac
 
 	column collision_index
