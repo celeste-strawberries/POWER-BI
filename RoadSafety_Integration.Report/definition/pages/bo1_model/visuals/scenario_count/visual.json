@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "scenario_count",
   "position": {
-    "x": 602,
+    "x": 661,
     "y": 172,
     "z": 201,
     "width": 370,

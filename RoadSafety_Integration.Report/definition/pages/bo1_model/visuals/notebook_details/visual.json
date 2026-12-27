@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "notebook_details",
   "position": {
-    "x": 212,
-    "y": 540,
+    "x": 296,
+    "y": 535,
     "z": 203,
-    "height": 125,
-    "width": 1200,
+    "height": 130,
+    "width": 1100,
     "tabOrder": 40
   },
   "visual": {

@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "average_per_scenario",
   "position": {
-    "x": 992,
+    "x": 1051,
     "y": 172,
     "z": 201,
     "width": 370,
